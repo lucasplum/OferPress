@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Produkcyjny i Wyceny — OferPress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 184.99 65.62">
+  <!-- Generator: Adobe Illustrator 30.5.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 3)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #519646;
+      }
+    </style>
+  </defs>
+  <path class="st0" d="M31.71,20.35c0-1-.16-1.86-.48-2.55-.32-.7-.76-1.27-1.31-1.7-.55-.44-1.22-.76-2-.97-.78-.21-1.63-.32-2.58-.32-1.71,0-3.25.33-4.61.99-1.36.67-2.61,1.65-3.74,2.94-.62.68-1.26,1.51-1.92,2.47-.66.97-1.27,2.01-1.82,3.11-.55,1.1-1.01,2.21-1.36,3.32-.36,1.12-.53,2.16-.53,3.13,0,1.04.15,1.9.46,2.6.31.7.73,1.25,1.28,1.65.55.41,1.21.7,1.97.88.76.17,1.59.26,2.51.26,1.9,0,3.71-.5,5.41-1.5,1.7-1,3.2-2.28,4.5-3.81,1.29-1.54,2.32-3.24,3.08-5.1.76-1.86,1.14-3.67,1.14-5.41M34.14,20.69c-.03,2.01-.5,3.97-1.41,5.88-.91,1.91-2.1,3.6-3.57,5.1-1.47,1.49-3.18,2.69-5.12,3.59-1.94.91-3.96,1.36-6.07,1.36-1.26,0-2.44-.1-3.52-.29-1.09-.2-2.03-.54-2.82-1.02-.79-.48-1.42-1.13-1.89-1.94-.47-.81-.7-1.83-.7-3.06,0-1.04.19-2.12.56-3.27.37-1.15.85-2.27,1.43-3.38.59-1.1,1.25-2.14,2-3.11.74-.97,1.47-1.79,2.18-2.43,1.39-1.27,2.96-2.19,4.71-2.77,1.75-.59,3.54-.88,5.4-.88,1,0,2.03.1,3.08.29,1.06.2,2.01.53,2.87.99.86.47,1.56,1.11,2.11,1.9.55.79.81,1.81.78,3.03"/>
+  <path class="st0" d="M64.55,1.46c0,.13-.03.35-.08.68-.05.33-.1.68-.14,1.07-.05.39-.1.78-.15,1.17-.05.39-.07.68-.07.88-.06.06-.14.1-.24.1-.07,0-.13-.04-.19-.1.06-.26.1-.49.12-.69.01-.19.02-.39.02-.58,0-.64-.27-1.15-.8-1.51-.53-.36-1.29-.53-2.26-.53-.68,0-1.39.11-2.12.34-.73.23-1.47.64-2.23,1.22-.76.58-1.56,1.36-2.38,2.33-.83.97-1.68,2.2-2.56,3.69-.49.84-1.08,1.92-1.79,3.25-.71,1.33-1.47,2.75-2.28,4.25-.81,1.51-1.61,3.04-2.43,4.61-.81,1.57-1.55,3.03-2.23,4.39.29,0,.78,0,1.45-.02.68-.01,1.38-.02,2.09-.02h3.15c.16.09.22.25.15.48h-.97c-.52,0-1.13,0-1.84.02-.71.02-1.45.04-2.21.06-.76.01-1.45.02-2.07.02-1.06,2.07-2.19,4.15-3.37,6.23-1.18,2.09-2.36,4.11-3.54,6.06-1.19,1.94-2.35,3.74-3.5,5.41-1.15,1.66-2.21,3.12-3.18,4.39-2.43,3.11-4.74,5.74-6.92,7.89-2.19,2.15-4.26,3.9-6.24,5.24-1.97,1.34-3.83,2.32-5.56,2.91-1.73.6-3.38.9-4.93.9-.46,0-.95-.05-1.49-.15-.53-.1-1.05-.29-1.55-.59-.5-.29-.95-.71-1.34-1.24-.39-.53-.68-1.23-.88-2.11,0-.26.03-.37.1-.34.06.03.12.13.19.29.03.22.17.52.39.9.22.37.56.73.99,1.09.44.35.98.65,1.63.89.65.24,1.43.37,2.33.37,1.46-.04,3.04-.3,4.74-.8,1.7-.5,3.49-1.38,5.36-2.65,1.88-1.26,3.85-2.96,5.91-5.08,2.06-2.12,4.18-4.79,6.39-8.03,1.16-1.72,2.32-3.56,3.47-5.52,1.15-1.96,2.27-3.91,3.35-5.83,1.08-1.92,2.1-3.78,3.06-5.56.95-1.78,1.82-3.34,2.6-4.66-1.39.1-2.49.19-3.3.29-.81.1-1.46.25-1.94.46-.49.21-.87.52-1.14.92-.28.41-.59.96-.95,1.67l-.14-.05c.45-1.06.9-1.87,1.36-2.4.45-.53.87-.87,1.26-.99.26-.07.61-.13,1.05-.2.44-.07.91-.11,1.41-.15.5-.03,1-.06,1.48-.1.49-.03.91-.05,1.26-.05,1.62-2.98,3.18-5.74,4.69-8.27,1.5-2.55,3.07-5.03,4.68-7.46.88-1.33,1.81-2.61,2.81-3.86,1.01-1.25,2.03-2.35,3.07-3.31,1.03-.96,2.06-1.71,3.08-2.29,1.02-.56,2-.85,2.94-.85.65,0,1.21.15,1.7.44.49.29.73.63.73,1.02"/>
+  <path class="st0" d="M51.87,26.62c0-.42-.21-.63-.63-.63-.32,0-.66.12-.99.36-.34.24-.67.56-.99.95-.33.39-.64.81-.93,1.26-.29.45-.53.89-.72,1.31.06.03.18.05.34.07.16,0,.3.02.39.02.94,0,1.77-.33,2.48-.99.71-.66,1.07-1.45,1.07-2.36M56.97,30.41c-.54.68-1.2,1.39-1.96,2.11-.76.73-1.59,1.39-2.48,1.99-.89.6-1.81,1.09-2.77,1.45-.95.38-1.9.56-2.84.56-1.52,0-2.28-.67-2.28-2.04,0-.9.23-1.88.7-2.93.47-1.05,1.07-2.02,1.82-2.92.74-.89,1.57-1.63,2.46-2.23.89-.6,1.73-.9,2.55-.9.45,0,.76.08.95.25.17.16.26.37.26.63,0,.39-.12.81-.36,1.26-.25.46-.61.89-1.09,1.29-.49.41-1.1.74-1.85,1.03-.74.27-1.63.41-2.67.41-.16.29-.34.75-.53,1.38-.19.63-.29,1.27-.29,1.91,0,1.33.6,2,1.79,2,.75,0,1.52-.18,2.31-.54.79-.35,1.56-.8,2.31-1.33.74-.53,1.43-1.12,2.06-1.75.63-.63,1.16-1.22,1.58-1.77.06-.06.14-.08.22-.05.08.03.11.1.11.19"/>
+  <path class="st0" d="M65.47,26.28c-.19.23-.39.5-.61.82-.22.33-.35.57-.41.73-.03.1-.1.15-.19.15-.04,0-.08-.05-.15-.15-.06-.09-.15-.2-.26-.31-.12-.11-.27-.22-.46-.32-.19-.1-.47-.15-.83-.15-.42,0-.89.15-1.41.44-.52.29-.97.62-1.36.97-.61.52-1.16,1.09-1.63,1.71-.47.61-.91,1.25-1.33,1.91-.43.67-.83,1.35-1.22,2.04-.38.7-.8,1.4-1.26,2.12-.03.1-.13.15-.29.15-.07,0-.2-.09-.41-.29-.21-.19-.32-.34-.32-.44,0-.19.11-.49.34-.88.52-.91,1.04-1.82,1.58-2.74.53-.92,1.03-1.79,1.5-2.6.47-.81.88-1.51,1.24-2.11.36-.6.6-1.04.73-1.33.17-.29.27-.44.35-.44.06,0,.23.08.48.25.26.16.39.38.39.67,0,.11-.06.26-.17.49-.11.23-.24.46-.39.7-.14.24-.28.48-.41.7-.13.23-.23.39-.29.49-.09.16-.11.24-.05.24s.15-.05.25-.15c.32-.32.72-.68,1.19-1.07.47-.39.96-.75,1.47-1.09.52-.34,1.03-.62,1.53-.85.5-.23.95-.34,1.34-.34.29,0,.54.07.75.22.21.15.31.3.31.46"/>
+  <path class="st0" d="M88.34,18.75c0,.81-.25,1.69-.75,2.65-.5.95-1.22,1.84-2.16,2.66-.94.83-2.08,1.51-3.43,2.05-1.34.53-2.87.8-4.59.8-.81,0-1.53-.11-2.14-.34-.1-.07-.14-.13-.14-.19,0-.14.06-.2.19-.2.16.06.46.13.9.2.44.06.85.09,1.24.09,1.23,0,2.37-.24,3.42-.72,1.05-.49,1.96-1.12,2.72-1.9.76-.78,1.36-1.65,1.8-2.62.43-.97.65-1.94.65-2.91,0-1.36-.41-2.29-1.23-2.77-.83-.49-1.82-.73-2.99-.73-.81,0-1.54.08-2.19.24-.42.13-.74.41-.97.83-.62,1.03-1.35,2.28-2.21,3.71-.85,1.44-1.72,2.94-2.6,4.47-.88,1.54-1.71,3.04-2.52,4.5-.81,1.46-1.49,2.72-2.04,3.79-.36.71-.53,1.3-.53,1.75,0,.62.26,1.05.78,1.29.52.24,1.3.36,2.33.36.36,0,.54.05.54.15s-.08.16-.24.2c-.58.09-1.23.18-1.97.25-.73.06-1.45.1-2.16.1-.13,0-.33-.01-.61-.05-.28-.03-.54-.08-.8-.16-.26-.09-.49-.2-.68-.34-.19-.15-.29-.35-.29-.61,0-.2.08-.49.25-.87.45-1,1.05-2.13,1.8-3.4.74-1.27,1.45-2.47,2.13-3.6.81-1.36,1.68-2.87,2.62-4.54.94-1.67,1.77-3.17,2.48-4.5.06-.09.16-.28.29-.55.13-.28.25-.56.38-.86.13-.29.25-.57.34-.82.09-.26.14-.44.14-.54,0-.13-.08-.2-.24-.2-1.04.03-2.05.11-3.04.25-.98.12-1.99.19-3.04.19-.61,0-.92-.18-.92-.54,0-.07.05-.23.17-.51.11-.28.21-.41.31-.41.06,0,.12.07.15.2.03.16.22.27.58.34.29.06.65.1,1.06.12.43.02.83.02,1.22.02.97,0,1.96-.03,2.96-.09,1-.06,1.95-.14,2.84-.24.89-.1,1.69-.18,2.38-.25.7-.06,1.24-.1,1.63-.1.71,0,1.43.07,2.16.2.73.13,1.39.36,1.99.7.6.34,1.08.8,1.46,1.36.37.56.56,1.27.56,2.12"/>
+  <path class="st0" d="M94.66,26.28c-.19.23-.4.5-.61.82-.21.33-.34.57-.41.73-.03.1-.09.15-.19.15-.04,0-.08-.05-.15-.15-.07-.09-.15-.2-.27-.31-.11-.11-.27-.22-.46-.32-.2-.1-.47-.15-.83-.15-.42,0-.89.15-1.41.44-.52.29-.97.62-1.36.97-.61.52-1.16,1.09-1.63,1.71-.47.61-.91,1.25-1.33,1.91-.42.67-.82,1.35-1.21,2.04-.39.7-.81,1.4-1.26,2.12-.03.1-.13.15-.29.15-.07,0-.2-.09-.41-.29-.21-.19-.31-.34-.31-.44,0-.19.11-.49.34-.88.52-.91,1.04-1.82,1.58-2.74.53-.92,1.03-1.79,1.5-2.6.47-.81.88-1.51,1.24-2.11.35-.6.59-1.04.73-1.33.16-.29.27-.44.34-.44.06,0,.23.08.49.25.26.16.38.38.38.67,0,.11-.06.26-.17.49-.11.23-.24.46-.39.7-.15.24-.29.48-.41.7-.13.23-.23.39-.29.49-.1.16-.12.24-.05.24.06,0,.14-.05.24-.15.32-.32.72-.68,1.19-1.07.46-.39.96-.75,1.48-1.09.52-.34,1.03-.62,1.53-.85.5-.23.95-.34,1.33-.34.29,0,.54.07.75.22.21.15.32.3.32.46"/>
+  <path class="st0" d="M100,26.62c0-.42-.21-.63-.63-.63-.32,0-.66.12-1,.36-.34.24-.67.56-1,.95-.32.39-.63.81-.92,1.26-.29.45-.53.89-.73,1.31.06.03.18.05.35.07.16,0,.29.02.38.02.94,0,1.76-.33,2.48-.99.72-.66,1.07-1.45,1.07-2.36M105.1,30.41c-.55.68-1.21,1.39-1.97,2.11-.76.73-1.59,1.39-2.48,1.99-.89.6-1.82,1.09-2.77,1.45-.95.38-1.9.56-2.84.56-1.52,0-2.28-.67-2.28-2.04,0-.9.23-1.88.7-2.93.47-1.05,1.08-2.02,1.83-2.92.75-.89,1.57-1.63,2.46-2.23.89-.6,1.74-.9,2.54-.9.45,0,.77.08.95.25.17.16.27.37.27.63,0,.39-.12.81-.37,1.26-.24.46-.61.89-1.09,1.29-.49.41-1.1.74-1.84,1.03-.74.27-1.64.41-2.67.41-.16.29-.34.75-.53,1.38-.2.63-.29,1.27-.29,1.91,0,1.33.6,2,1.8,2,.74,0,1.51-.18,2.31-.54.79-.35,1.56-.8,2.3-1.33.75-.53,1.44-1.12,2.07-1.75.63-.63,1.16-1.22,1.58-1.77.07-.06.14-.08.22-.05.08.03.12.1.12.19"/>
+  <path class="st0" d="M109.81,27.3c-.1.16-.18.18-.25.05-.19-.43-.59-.63-1.21-.63-.46,0-.91.13-1.37.39-.45.26-.68.65-.68,1.17,0,.25.09.52.25.78.16.26.39.6.68,1.02.26.39.5.77.72,1.17.23.39.35.79.35,1.21,0,.85-.2,1.54-.59,2.07-.39.53-.85.96-1.38,1.28-.53.33-1.08.55-1.63.66-.55.11-.99.17-1.31.17-1.98,0-3.06-.66-3.26-1.99.16-.1.35-.22.56-.36.21-.15.37-.28.46-.41.06,0,.12.07.15.19.16.58.47,1.09.92,1.51.46.41.99.62,1.61.62.26,0,.57-.02.92-.07.36-.05.69-.16,1-.34.31-.17.58-.43.8-.75.22-.32.34-.76.34-1.31,0-.42-.08-.81-.24-1.17-.16-.36-.34-.68-.53-.97-.2-.32-.39-.65-.59-.97-.2-.32-.29-.68-.29-1.06s.14-.81.41-1.27c.27-.45.63-.87,1.05-1.24.42-.37.88-.69,1.38-.95.5-.26,1-.38,1.48-.38.52,0,.77.16.77.48-.1.16-.19.35-.29.56-.09.21-.18.39-.24.56"/>
+  <path class="st0" d="M118.5,27.3c-.09.16-.18.18-.24.05-.2-.43-.6-.63-1.22-.63-.45,0-.91.13-1.36.39-.46.26-.68.65-.68,1.17,0,.25.08.52.25.78.16.26.38.6.67,1.02.26.39.5.77.73,1.17.23.39.34.79.34,1.21,0,.85-.19,1.54-.58,2.07-.39.53-.85.96-1.38,1.28-.54.33-1.08.55-1.63.66-.55.11-.98.17-1.31.17-1.98,0-3.06-.66-3.26-1.99.16-.1.35-.22.56-.36.21-.15.37-.28.46-.41.06,0,.11.07.14.19.16.58.47,1.09.92,1.51.45.41.98.62,1.6.62.26,0,.57-.02.92-.07.36-.05.69-.16,1-.34.31-.17.57-.43.81-.75.22-.32.34-.76.34-1.31,0-.42-.08-.81-.25-1.17-.16-.36-.34-.68-.54-.97-.19-.32-.38-.65-.58-.97-.2-.32-.29-.68-.29-1.06s.14-.81.41-1.27c.28-.45.62-.87,1.05-1.24.42-.37.89-.69,1.39-.95.5-.26,1-.38,1.48-.38.51,0,.77.16.77.48-.1.16-.19.35-.29.56-.1.21-.17.39-.24.56"/>
+  <path class="st0" d="M39.78,41.62h.68l-.03.7c.14-.25.31-.44.51-.59.2-.14.43-.2.69-.2.05,0,.1,0,.16.01.06.01.11.03.16.05v.69c-.15-.05-.26-.08-.34-.08-.18,0-.34.04-.49.11-.14.06-.26.15-.36.27-.1.12-.17.25-.22.4-.06.15-.08.31-.08.47v2.79h-.68v-4.63Z"/>
+  <path class="st0" d="M50.1,43.53c0-.2-.05-.38-.11-.55-.06-.17-.16-.32-.27-.45-.12-.12-.26-.22-.43-.29-.17-.07-.36-.11-.56-.11-.2,0-.37.05-.54.12-.16.07-.3.18-.42.3-.12.13-.22.28-.29.45-.07.17-.11.34-.11.53h2.74ZM47.36,44.06c0,.21.04.42.11.62.07.21.17.39.3.54.12.16.27.28.44.38.17.1.36.14.55.14.66,0,1.1-.31,1.32-.92h.62c-.05.24-.14.45-.26.64-.12.19-.27.34-.44.48-.17.13-.37.23-.58.3-.21.06-.43.1-.65.1-.33,0-.62-.07-.88-.2-.26-.13-.48-.31-.67-.54-.18-.22-.33-.48-.43-.78-.1-.3-.15-.62-.15-.95,0-.31.05-.61.15-.89.1-.28.24-.53.43-.74.18-.21.4-.38.67-.51.25-.12.55-.18.87-.18.31,0,.59.06.85.17.25.11.47.27.64.47.18.2.31.44.41.71.09.27.14.57.14.89v.28h-3.44Z"/>
+  <polygon class="st0" points="57.75 43.32 59.49 46.25 58.68 46.25 57.27 43.81 56.42 44.66 56.42 46.25 55.73 46.25 55.73 39.76 56.42 39.76 56.42 43.75 58.61 41.62 59.45 41.62 57.75 43.32"/>
+  <rect class="st0" x="64.56" y="39.76" width=".68" height="6.48"/>
+  <path class="st0" d="M73.34,43.63c-.09.1-.22.18-.37.25-.15.07-.31.13-.49.19-.17.05-.34.1-.52.15-.18.05-.33.11-.48.18-.14.07-.25.15-.35.25-.09.1-.13.22-.13.36s.02.25.07.34c.04.09.11.17.18.23.08.06.16.11.26.13.09.02.19.04.29.04.28,0,.56-.09.84-.25.27-.17.51-.44.71-.8v-1.06ZM70.44,42.86c.01-.23.08-.43.19-.59.11-.16.26-.3.43-.42.17-.1.36-.19.57-.23.21-.06.42-.08.62-.08.23,0,.45.02.66.07.22.05.41.13.57.24.16.11.3.25.4.43.1.17.15.38.15.63v2.44s.01.1.03.14c.01.05.04.09.07.13.03.04.06.07.11.09.04.02.08.04.12.04s.07,0,.11-.02c.04,0,.08-.01.12-.03v.56c-.1.03-.18.05-.25.06-.07.01-.15.02-.23.02-.2,0-.36-.07-.49-.22-.13-.14-.2-.37-.22-.67-.15.19-.29.35-.43.46-.14.12-.29.2-.43.27-.14.07-.29.11-.42.13-.15.02-.3.03-.44.03-.19,0-.37-.03-.54-.09-.16-.06-.31-.15-.43-.27-.13-.11-.23-.25-.3-.42-.07-.16-.1-.34-.1-.53s.04-.37.13-.51c.08-.14.2-.26.34-.36.14-.1.3-.19.48-.26.18-.07.37-.14.55-.19.19-.05.38-.11.56-.15.18-.05.34-.11.48-.17.15-.06.26-.12.34-.21.09-.08.13-.18.13-.29,0-.28-.09-.47-.29-.59-.2-.12-.47-.18-.83-.18-.13,0-.26.01-.39.05-.12.03-.23.06-.32.12-.1.06-.17.13-.24.23-.06.09-.1.2-.12.33h-.71Z"/>
+  <path class="st0" d="M79.55,41.62h.68v.73c.1-.15.21-.27.33-.37.12-.1.24-.19.37-.26.13-.06.25-.11.38-.14.13-.02.25-.04.37-.04.23,0,.45.06.66.19.2.13.39.35.56.66.09-.15.19-.28.31-.38.12-.11.25-.2.38-.27.13-.07.27-.12.4-.15.14-.03.28-.05.41-.05.21,0,.41.04.58.11.19.07.34.17.46.3.13.13.23.27.3.45.07.17.11.36.11.55v3.32h-.68v-3.13c0-.19-.02-.35-.08-.48-.06-.12-.13-.22-.21-.3-.08-.08-.18-.12-.3-.16-.11-.03-.22-.05-.32-.05-.14,0-.29.03-.43.1-.14.06-.28.15-.4.26-.11.12-.21.25-.28.4-.07.15-.11.32-.11.5v2.86h-.67v-3.13c0-.19-.03-.35-.09-.48-.06-.12-.13-.22-.21-.3-.08-.08-.18-.12-.28-.16-.11-.03-.2-.05-.29-.05-.18,0-.35.05-.51.12-.16.08-.29.19-.41.32-.11.13-.2.27-.27.43-.07.15-.1.3-.1.43v2.81h-.68v-4.63Z"/>
+  <path class="st0" d="M93.87,43.63c-.1.1-.22.18-.37.25-.15.07-.31.13-.49.19-.17.05-.35.1-.52.15-.18.05-.34.11-.48.18-.15.07-.26.15-.35.25-.09.1-.13.22-.13.36s.02.25.07.34c.04.09.1.17.18.23.08.06.17.11.26.13.1.02.19.04.29.04.29,0,.57-.09.84-.25.27-.17.51-.44.71-.8v-1.06ZM90.97,42.86c0-.23.08-.43.19-.59.12-.16.25-.3.42-.42.17-.1.36-.19.57-.23.21-.06.42-.08.63-.08.23,0,.45.02.66.07.22.05.41.13.57.24.16.11.3.25.4.43.1.17.15.38.15.63v2.44s0,.1.03.14c.02.05.04.09.07.13.04.04.07.07.11.09.04.02.08.04.13.04.03,0,.07,0,.11-.02.03,0,.08-.01.12-.03v.56c-.1.03-.18.05-.25.06-.07.01-.15.02-.23.02-.2,0-.36-.07-.49-.22-.13-.14-.21-.37-.22-.67-.15.19-.29.35-.44.46-.14.12-.29.2-.42.27-.14.07-.29.11-.43.13-.14.02-.29.03-.44.03-.19,0-.36-.03-.53-.09-.17-.06-.31-.15-.43-.27-.13-.11-.22-.25-.29-.42-.07-.16-.11-.34-.11-.53s.04-.37.13-.51c.09-.14.21-.26.34-.36.14-.1.3-.19.49-.26.18-.07.36-.14.55-.19.19-.05.37-.11.55-.15.18-.05.34-.11.48-.17.15-.06.26-.12.35-.21.08-.08.13-.18.13-.29,0-.28-.1-.47-.29-.59-.2-.12-.47-.18-.82-.18-.14,0-.27.01-.39.05-.12.03-.24.06-.33.12-.09.06-.17.13-.23.23-.06.09-.11.2-.13.33h-.71Z"/>
+  <path class="st0" d="M103.6,46.25h.68v-4.63h-.68v4.63ZM103.6,40.56h.68v-.8h-.68v.8Z"/>
+  <path class="st0" d="M113.41,43.99c0,.24.04.47.1.68.07.21.17.39.29.55.12.16.26.28.42.37.16.09.34.14.53.14.21,0,.39-.05.55-.15.16-.09.3-.22.42-.38.11-.16.21-.35.27-.58.06-.21.1-.45.1-.71s-.04-.48-.1-.7c-.06-.21-.15-.41-.27-.57-.12-.16-.25-.29-.42-.38-.16-.09-.34-.14-.55-.14s-.38.05-.55.14c-.17.09-.31.22-.42.38-.12.16-.21.36-.28.57-.06.22-.1.45-.1.7v.08ZM112.74,41.62h.68v.7c.08-.13.18-.24.28-.34.11-.1.22-.19.34-.26.12-.07.25-.12.38-.15.13-.03.26-.05.38-.05.32,0,.6.06.85.19.24.12.45.29.62.51.17.21.3.47.4.76.08.29.13.6.13.93s-.04.65-.13.94c-.09.29-.22.55-.38.77-.17.22-.38.39-.62.52-.25.12-.53.18-.84.18-.12,0-.24-.01-.37-.04-.13-.03-.26-.08-.37-.15-.13-.07-.25-.15-.36-.24-.11-.1-.21-.21-.29-.34v2.6h-.68v-6.52Z"/>
+  <path class="st0" d="M122.4,43.93c0,.25.04.48.1.7.06.21.16.41.28.57.12.16.27.29.44.39.18.09.37.14.59.14s.42-.05.59-.14c.18-.09.33-.23.45-.39.12-.16.22-.35.29-.57.07-.22.1-.45.1-.7s-.03-.48-.1-.7c-.07-.22-.16-.4-.29-.57-.12-.17-.27-.3-.45-.39-.17-.1-.37-.15-.59-.15s-.41.05-.59.15c-.17.09-.32.21-.44.39-.12.16-.22.35-.28.57-.06.22-.1.45-.1.7M121.73,43.93c0-.33.04-.64.13-.93.09-.29.22-.55.41-.76.17-.22.39-.39.66-.52.26-.12.55-.19.89-.19s.64.06.9.19c.27.13.48.3.67.52.18.21.32.47.41.76.09.29.14.6.14.93s-.04.64-.14.93c-.09.29-.23.54-.41.76-.18.22-.4.38-.67.51-.26.13-.56.18-.9.18s-.63-.05-.89-.18c-.26-.12-.48-.29-.66-.51-.18-.22-.32-.47-.41-.76-.09-.3-.13-.6-.13-.93"/>
+  <rect class="st0" x="131.04" y="39.76" width=".67" height="6.48"/>
+  <path class="st0" d="M136.97,46.25h.67v-4.63h-.67v4.63ZM136.97,40.56h.67v-.8h-.67v.8Z"/>
+  <path class="st0" d="M146.04,43.87c0-.24-.03-.46-.09-.67-.06-.21-.14-.39-.24-.55-.1-.15-.24-.28-.39-.37-.15-.09-.32-.14-.52-.14-.2,0-.39.05-.56.14-.17.09-.32.22-.44.38-.13.16-.23.35-.29.56-.07.21-.1.46-.1.7s.04.49.1.71c.07.21.17.41.29.57.12.17.27.29.44.4.17.09.35.14.56.14s.37-.05.53-.14c.16-.1.29-.23.4-.38.11-.16.19-.36.25-.57.06-.22.08-.45.08-.7v-.07ZM146.74,46.35c0,.32-.05.6-.16.85-.1.24-.25.45-.43.6-.19.17-.39.29-.63.38-.23.09-.48.12-.73.12-.43,0-.82-.11-1.14-.34-.33-.22-.57-.58-.74-1.07h.69c.13.29.29.49.48.62.2.12.43.18.71.18.18,0,.34-.03.49-.09.15-.06.29-.15.4-.27.12-.12.21-.25.27-.41.07-.16.09-.33.09-.53v-.81c-.15.26-.35.45-.58.57-.22.13-.46.19-.7.19-.31,0-.6-.06-.85-.19-.25-.12-.46-.3-.64-.52-.18-.22-.31-.47-.4-.77-.1-.3-.14-.61-.14-.95s.04-.64.13-.93c.1-.29.23-.54.4-.76.17-.21.38-.38.62-.51.24-.12.51-.19.81-.19.11,0,.22.01.33.03.12.03.23.06.35.12.12.05.24.13.35.22.12.09.22.22.31.36v-.66h.7v4.74Z"/>
+  <path class="st0" d="M151.67,41.62h.68l-.03.7c.14-.25.31-.44.5-.59.19-.14.43-.2.68-.2.05,0,.11,0,.16.01.07.01.11.03.16.05v.69c-.15-.05-.25-.08-.33-.08-.19,0-.35.04-.49.11-.14.06-.26.15-.36.27-.09.12-.17.25-.22.4-.05.15-.08.31-.08.47v2.79h-.68v-4.63Z"/>
+  <path class="st0" d="M161.55,43.63c-.1.1-.22.18-.37.25-.15.07-.31.13-.49.19-.18.05-.35.1-.52.15-.18.05-.34.11-.48.18-.14.07-.26.15-.35.25-.09.1-.13.22-.13.36s.02.25.07.34c.04.09.1.17.18.23.08.06.17.11.26.13.09.02.19.04.29.04.28,0,.56-.09.84-.25.27-.17.51-.44.71-.8v-1.06ZM158.65,42.86c.02-.23.08-.43.2-.59.1-.16.25-.3.42-.42.17-.1.36-.19.56-.23.21-.06.42-.08.63-.08.23,0,.45.02.66.07.22.05.41.13.57.24.17.11.3.25.4.43.11.17.15.38.15.63v2.44s.01.1.03.14c.02.05.05.09.07.13.04.04.07.07.11.09.03.02.08.04.12.04.04,0,.07,0,.11-.02.04,0,.08-.01.12-.03v.56c-.1.03-.18.05-.25.06-.07.01-.15.02-.23.02-.19,0-.35-.07-.48-.22-.13-.14-.2-.37-.22-.67-.16.19-.3.35-.43.46-.15.12-.29.2-.43.27-.14.07-.29.11-.43.13-.15.02-.29.03-.44.03-.19,0-.37-.03-.54-.09-.16-.06-.31-.15-.43-.27-.12-.11-.22-.25-.29-.42-.07-.16-.11-.34-.11-.53s.05-.37.14-.51c.08-.14.2-.26.34-.36.14-.1.3-.19.48-.26.18-.07.36-.14.55-.19.19-.05.38-.11.55-.15.18-.05.34-.11.48-.17.14-.06.26-.12.35-.21.09-.08.13-.18.13-.29,0-.28-.1-.47-.29-.59-.19-.12-.47-.18-.82-.18-.14,0-.27.01-.39.05-.12.03-.23.06-.33.12-.09.06-.16.13-.23.23-.06.09-.1.2-.12.33h-.72Z"/>
+  <path class="st0" d="M168.32,41.62v-1.14c0-.12.02-.24.07-.35.04-.11.1-.21.19-.29.08-.08.19-.14.31-.19.12-.04.26-.07.41-.07.08,0,.17.02.27.05.12.03.21.07.31.12v.54c-.08-.03-.15-.05-.21-.07-.06-.02-.12-.03-.15-.03-.15,0-.28.03-.37.1-.1.07-.15.18-.15.32v1.01h.82v.6h-.82v4.03h-.68v-4.03h-.8v-.6h.8Z"/>
+  <path class="st0" d="M174.95,46.25h.68v-4.63h-.68v4.63ZM174.95,40.56h.68v-.8h-.68v.8Z"/>
+  <path class="st0" d="M183.74,43.63c-.1.1-.22.18-.37.25-.15.07-.31.13-.49.19-.18.05-.35.1-.53.15-.18.05-.34.11-.48.18-.14.07-.26.15-.35.25-.09.1-.13.22-.13.36s.03.25.06.34c.05.09.11.17.19.23.08.06.16.11.25.13.1.02.2.04.3.04.29,0,.56-.09.83-.25.27-.17.52-.44.71-.8v-1.06ZM180.84,42.86c.01-.23.07-.43.18-.59.12-.16.25-.3.43-.42.17-.1.36-.19.57-.23.2-.06.41-.08.62-.08.23,0,.45.02.66.07.21.05.41.13.57.24.17.11.3.25.4.43.1.17.16.38.16.63v2.44s0,.1.03.14c.02.05.04.09.07.13.03.04.07.07.11.09.04.02.08.04.12.04.04,0,.07,0,.11-.02.04,0,.08-.01.12-.03v.56c-.1.03-.18.05-.25.06-.06.01-.14.02-.22.02-.2,0-.36-.07-.49-.22-.12-.14-.2-.37-.22-.67-.15.19-.29.35-.43.46-.14.12-.28.2-.43.27-.14.07-.28.11-.43.13-.15.02-.29.03-.44.03-.19,0-.37-.03-.54-.09-.17-.06-.31-.15-.43-.27-.12-.11-.22-.25-.29-.42-.07-.16-.1-.34-.1-.53s.04-.37.13-.51c.08-.14.2-.26.34-.36.15-.1.3-.19.48-.26.18-.07.37-.14.55-.19.19-.05.38-.11.56-.15.18-.05.34-.11.48-.17.14-.06.25-.12.35-.21.09-.08.12-.18.12-.29,0-.28-.1-.47-.29-.59-.19-.12-.46-.18-.83-.18-.13,0-.27.01-.38.05-.12.03-.23.06-.33.12-.09.06-.17.13-.23.23-.06.09-.1.2-.13.33h-.7Z"/>
+</svg>
+  </div>
+  <nav class="nav">
+    <a href="index.html">NARZĘDZIA</a>
+    <a href="kalkulator-montazowy.html">MONTAŻ</a>
+    <a href="kalkulator-oczek.html" class="active">BANERY</a>
+  </nav>
+</header>
+
+<div class="hero">
+<div class="hero-badge"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<h1>Kalkulator Banerowy</h1>
+<p>Podaj parametry techniczne do zamówienia i podglądu baneru.</p>
+</div>
+
+<main>
+<div class="card">
+<h2>Parametry zamówienia</h2>
+<div class="field dimensions-row">
+<div>
+<label>Długość (cm)</label>
+<input type="number" id="lengthInput" min="4" value="200">
+</div>
+<div>
+<label>&nbsp;</label>
+<button class="swap-btn" id="swapBtn" title="Zamień wymiary">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 7h12m0 0l-4-4m4 4l-4 4m8 6H4m0 0l4 4m-4-4l4-4"/>
+</svg>
+</button>
+</div>
+<div>
+<label>Szerokość (cm)</label>
+<input type="number" id="widthInput" min="4" value="100">
+</div>
+</div>
+<div class="field">
+<label>Gęstość oczkowania</label>
+<div class="segmented" id="densitySeg">
+<button data-val="50" class="active">co 50 cm</button>
+<button data-val="25">co 25 cm</button>
+<button data-val="custom">własna</button>
+<button data-val="brak">brak</button>
+</div>
+<div id="customDensityWrap" style="display:none;margin-top:12px;">
+<input type="number" id="customDensity" min="4" placeholder="Wpisz odstęp np. 35" value="">
+</div>
+</div>
+<div class="field">
+<label>Rozmieszczenie oczek</label>
+<div class="segmented" id="modeSeg">
+<button data-val="standard" class="active">Standard</button>
+<button data-val="custom">Niestandard</button>
+</div>
+</div>
+<div class="field" id="sidesFieldWrap" style="display:none;">
+<label style="text-align:center;">Wybierz boki z oczkami</label>
+<div class="sides-picker">
+<div class="frame"></div>
+<div class="side-btn top active" data-side="top">GÓRA</div>
+<div class="side-btn bottom active" data-side="bottom">DÓŁ</div>
+<div class="side-btn left active" data-side="left">L</div>
+<div class="side-btn right active" data-side="right">P</div>
+</div>
+<div class="disabled-note">Kliknij bok baneru, aby włączyć lub wyłączyć na nim oczka.</div>
+</div>
+<div class="field">
+<label>Rękawy (tunele)</label>
+<div class="segmented" id="sleevesSeg">
+<button data-val="brak" class="active">Brak rękawów</button>
+<button data-val="tak">Wybierz rękawy</button>
+</div>
+<div id="sleevesFieldWrap" style="display:none; margin-top:14px;">
+<div class="sides-picker sleeve-picker">
+<div class="frame"></div>
+<div class="side-btn top" data-side="top">GÓRA</div>
+<div class="side-btn bottom" data-side="bottom">DÓŁ</div>
+<div class="side-btn left" data-side="left">L</div>
+<div class="side-btn right" data-side="right">P</div>
+</div>
+<div class="disabled-note">Zaznacz boki, na których chcesz zgrzać rękaw.</div>
+<div class="sleeve-inputs-grid" id="sleeveInputsGrid" style="display:none;">
+<div class="sl-input-wrap" id="slWrapTop" style="display:none;">
+<label>Rękaw Górny</label>
+<div class="sl-input"><input type="number" id="slTopVal" value="5" min="1"><span>cm</span></div>
+</div>
+<div class="sl-input-wrap" id="slWrapBot" style="display:none;">
+<label>Rękaw Dolny</label>
+<div class="sl-input"><input type="number" id="slBotVal" value="5" min="1"><span>cm</span></div>
+</div>
+<div class="sl-input-wrap" id="slWrapLeft" style="display:none;">
+<label>Rękaw Lewy</label>
+<div class="sl-input"><input type="number" id="slLeftVal" value="5" min="1"><span>cm</span></div>
+</div>
+<div class="sl-input-wrap" id="slWrapRight" style="display:none;">
+<label>Rękaw Prawy</label>
+<div class="sl-input"><input type="number" id="slRightVal" value="5" min="1"><span>cm</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="field">
+<label>Materiał banera</label>
+<select id="materialSelect">
+<option value="laminowany" data-weight="440">Laminowany (440 g/m²)</option>
+<option value="powlekany" data-weight="510" selected>Powlekany (510 g/m²)</option>
+<option value="odblaskowy" data-weight="520">Odblaskowy (520 g/m²)</option>
+<option value="blockout" data-weight="610">Blockout (610 g/m²)</option>
+</select>
+</div>
+<div class="field row-2col">
+<div>
+<label>Wykończenie</label>
+<select id="finishSelect">
+<option value="zgrzewany">Zgrzewanie</option>
+<option value="cięty">Cięcie na ostro</option>
+</select>
+</div>
+<div>
+<label>Nakład (szt.)</label>
+<input type="number" id="qtyInput" min="1" value="1">
+</div>
+</div>
+<div class="field">
+<label>Usługi dodatkowe</label>
+<label class="checkbox-label"><input type="checkbox" id="zipTiesCheck"> Dołącz opaski zaciskowe</label>
+<div class="flex-row">
+<label class="checkbox-label" style="margin-bottom:0!important;">
+<input type="checkbox" id="designCheck"> Projekt graficzny (zł):
+</label>
+<input type="number" id="designPriceVal" value="50" min="0" disabled style="width:80px; height:34px; padding:4px 8px;">
+</div>
+</div>
+</div>
+
+<div>
+<div class="results-top">
+<div class="stat highlight wide">
+<div class="num"><span id="priceCountNetto">–</span><span style="font-size:18px;"> zł</span></div>
+<div class="sub-num" id="priceCountBrutto">brutto: – zł</div>
+<div class="lbl">Szacunkowy Koszt Netto</div>
+</div>
+<div class="stat wide">
+<div class="num" id="totalCount">–</div>
+<div class="sub-num" id="totalCountSum">suma nakładu: –</div>
+<div class="lbl">Oczek na 1 szt.</div>
+</div>
+<div class="stat alt">
+<div class="num"><span id="areaCount">–</span><span style="font-size:16px;"> m²</span></div>
+<div class="lbl">Powierzchnia</div>
+</div>
+<div class="stat alt">
+<div class="num"><span id="weightCount">–</span><span style="font-size:16px;"> kg</span></div>
+<div class="lbl">Waga całości</div>
+</div>
+<div class="stat alt" id="statVert">
+<div class="num" id="vertCount">–</div>
+<div class="lbl">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18L12 22L16 18"/><path d="M8 6L12 2L16 6"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+Bok pionowy
+</div>
+</div>
+<div class="stat alt" id="statHoriz">
+<div class="num" id="horizCount">–</div>
+<div class="lbl">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8L22 12L18 16"/><path d="M6 8L2 12L6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+Bok poziomy
+</div>
+</div>
+</div>
+
+<div class="viz-wrap">
+<div class="viz-header">
+<div class="title">Podgląd rozmieszczenia technicznego</div>
+</div>
+<div id="vizHolder">
+<div class="empty-msg">Wprowadź poprawne parametry, aby zobaczyć podgląd.</div>
+</div>
+</div>
+
+<div class="card" style="margin-top: 30px;">
+<h2>Informacje produkcyjne (DTP i Druk)</h2>
+<div class="prod-grid">
+<div class="prod-item">
+<div class="prod-val" id="prodPrintSize">–</div>
+<div class="prod-lbl">Wymiar do druku (Brutto)</div>
+</div>
+<div class="prod-item">
+<div class="prod-val" id="prodRoll">–</div>
+<div class="prod-lbl">Sugerowana szer. rolki</div>
+</div>
+<div class="prod-item">
+<div class="prod-val" id="prodPanels">–</div>
+<div class="prod-lbl">Podział na bryty</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<script>
+(function(){
+const lengthInput = document.getElementById('lengthInput');
+const widthInput = document.getElementById('widthInput');
+const qtyInput = document.getElementById('qtyInput');
+const finishSelect = document.getElementById('finishSelect');
+const materialSelect = document.getElementById('materialSelect');
+const zipTiesCheck = document.getElementById('zipTiesCheck');
+const designCheck = document.getElementById('designCheck');
+const designPriceVal = document.getElementById('designPriceVal');
+const swapBtn = document.getElementById('swapBtn');
+const densitySeg = document.getElementById('densitySeg');
+const customDensityWrap = document.getElementById('customDensityWrap');
+const customDensity = document.getElementById('customDensity');
+const sleevesSeg = document.getElementById('sleevesSeg');
+const sleevesFieldWrap = document.getElementById('sleevesFieldWrap');
+const sleeveInputsGrid = document.getElementById('sleeveInputsGrid');
+const slMap = {
+top: { wrap: document.getElementById('slWrapTop'), input: document.getElementById('slTopVal') },
+bottom: { wrap: document.getElementById('slWrapBot'), input: document.getElementById('slBotVal') },
+left: { wrap: document.getElementById('slWrapLeft'), input: document.getElementById('slLeftVal') },
+right: { wrap: document.getElementById('slWrapRight'), input: document.getElementById('slRightVal') }
+};
+const modeSeg = document.getElementById('modeSeg');
+const sidesFieldWrap = document.getElementById('sidesFieldWrap');
+const vizHolder = document.getElementById('vizHolder');
+const MARGIN = 2;
+let currentGeometry = null;
+
+function getDensitySpacing() {
+const btn = document.querySelector('#densitySeg button.active');
+if (!btn) return 50;
+const val = btn.dataset.val;
+if (val === 'brak') return 99999;
+if (val === 'custom') {
+const v = parseFloat(document.getElementById('customDensity').value);
+return (isNaN(v) || v < 1) ? 99999 : v;
+}
+return parseFloat(val);
+}
+function getActiveSides() {
+const btn = document.querySelector('#modeSeg button.active');
+const isStd = btn && btn.dataset.val === 'standard';
+if(isStd) return {top:true, bottom:true, left:true, right:true};
+return {
+top: document.querySelector('#sidesFieldWrap .side-btn.top').classList.contains('active'),
+bottom: document.querySelector('#sidesFieldWrap .side-btn.bottom').classList.contains('active'),
+left: document.querySelector('#sidesFieldWrap .side-btn.left').classList.contains('active'),
+right: document.querySelector('#sidesFieldWrap .side-btn.right').classList.contains('active')
+};
+}
+function getActiveSleeves() {
+const btn = document.querySelector('#sleevesSeg button.active');
+const hasSleeves = btn && btn.dataset.val === 'tak';
+if(!hasSleeves) return {top:false, bottom:false, left:false, right:false};
+return {
+top: document.querySelector('.sleeve-picker .side-btn.top').classList.contains('active'),
+bottom: document.querySelector('.sleeve-picker .side-btn.bottom').classList.contains('active'),
+left: document.querySelector('.sleeve-picker .side-btn.left').classList.contains('active'),
+right: document.querySelector('.sleeve-picker .side-btn.right').classList.contains('active')
+};
+}
+
+document.querySelectorAll('input[type=number]').forEach(inp => {
+inp.dataset.default = inp.value;
+inp.addEventListener('focus', function() { this.value = ''; });
+inp.addEventListener('blur', function() {
+if (this.value.trim() === '') { this.value = this.dataset.default; } else { this.dataset.default = this.value; }
+if (['lengthInput', 'widthInput', 'customDensity'].includes(this.id)) { updateGeometry(true); }
+else if (['slTopVal', 'slBotVal', 'slLeftVal', 'slRightVal'].includes(this.id)) { updateGeometry(false); }
+else { updateNumbersOnly(); }
+});
+inp.addEventListener('input', function() {
+if (['lengthInput', 'widthInput', 'customDensity'].includes(this.id)) { updateGeometry(false); }
+else if (['slTopVal', 'slBotVal', 'slLeftVal', 'slRightVal'].includes(this.id)) { updateGeometry(false); }
+else { updateNumbersOnly(); }
+});
+});
+designCheck.addEventListener('change', () => { designPriceVal.disabled = !designCheck.checked; updateNumbersOnly(); });
+swapBtn.addEventListener('click', ()=>{
+const temp = lengthInput.value; lengthInput.value = widthInput.value; widthInput.value = temp;
+lengthInput.dataset.default = lengthInput.value; widthInput.dataset.default = widthInput.value;
+updateGeometry(true);
+});
+densitySeg.querySelectorAll('button').forEach(btn=>{
+btn.addEventListener('click', ()=>{
+if(btn.classList.contains('active')) return;
+densitySeg.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+const val = btn.dataset.val;
+customDensityWrap.style.display = (val === 'custom') ? 'block' : 'none';
+updateGeometry(true);
+});
+});
+modeSeg.querySelectorAll('button').forEach(btn=>{
+btn.addEventListener('click', ()=>{
+if(btn.classList.contains('active')) return;
+modeSeg.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+if(btn.dataset.val === 'standard'){ sidesFieldWrap.style.display = 'none'; document.querySelectorAll('#sidesFieldWrap .side-btn').forEach(el=>el.classList.add('active')); }
+else { sidesFieldWrap.style.display = 'block'; }
+updateGeometry(true);
+});
+});
+document.querySelectorAll('#sidesFieldWrap .side-btn').forEach(el=>{ el.addEventListener('click', ()=>{ el.classList.toggle('active'); updateGeometry(true); }); });
+sleevesSeg.querySelectorAll('button').forEach(btn=>{
+btn.addEventListener('click', ()=>{
+if(btn.classList.contains('active')) return;
+sleevesSeg.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+if(btn.dataset.val === 'brak'){ sleevesFieldWrap.style.display = 'none'; document.querySelectorAll('.sleeve-picker .side-btn').forEach(el=>el.classList.remove('active')); }
+else { sleevesFieldWrap.style.display = 'block'; }
+updateSleeveInputsDisplay(); updateGeometry(false);
+});
+});
+document.querySelectorAll('.sleeve-picker .side-btn').forEach(el=>{ el.addEventListener('click', ()=>{ el.classList.toggle('active'); updateSleeveInputsDisplay(); updateGeometry(false); }); });
+function updateSleeveInputsDisplay() {
+let anyActive = false; const sleeves = getActiveSleeves();
+for (const [side, active] of Object.entries(sleeves)) {
+if (active) { anyActive = true; slMap[side].wrap.style.display = 'block'; } else { slMap[side].wrap.style.display = 'none'; }
+}
+sleeveInputsGrid.style.display = anyActive ? 'grid' : 'none';
+}
+[materialSelect, zipTiesCheck, qtyInput].forEach(el => { el.addEventListener('change', updateNumbersOnly); });
+finishSelect.addEventListener('change', () => updateGeometry(false));
+
+function sideEyeletCount(sideLength, spacing){
+if (spacing >= 99999) return {count:0, positions:[]};
+const usable = sideLength - 2*MARGIN;
+if(usable <= 0){ return {count:1, positions:[sideLength/2]}; }
+const intervals = Math.max(1, Math.ceil(usable / spacing));
+const actualSpacing = usable / intervals;
+const positions = [];
+for(let i=0;i<=intervals;i++){ positions.push(MARGIN + i*actualSpacing); }
+return {count: positions.length, positions, actualSpacing};
+}
+function computeAll(){
+const L = parseFloat(lengthInput.value); const W = parseFloat(widthInput.value);
+const spacing = getDensitySpacing();
+if(isNaN(L) || isNaN(W) || L <= 0 || W <= 0) return null;
+const horiz = sideEyeletCount(L, spacing); const vert = sideEyeletCount(W, spacing);
+const pts = new Map();
+function addPt(x,y){ const key = Math.round(x*100)+','+Math.round(y*100); if(!pts.has(key)) pts.set(key, {x,y}); }
+const activeSides = getActiveSides();
+if(activeSides.top) horiz.positions.forEach(x=> addPt(x, MARGIN));
+if(activeSides.bottom) horiz.positions.forEach(x=> addPt(x, W - MARGIN));
+if(activeSides.left) vert.positions.forEach(y=> addPt(MARGIN, y));
+if(activeSides.right) vert.positions.forEach(y=> addPt(L - MARGIN, y));
+const allPoints = Array.from(pts.values());
+function getPerimeterDist(p) {
+const isTop = Math.abs(p.y - MARGIN) < 0.1; const isBottom = Math.abs(p.y - (W - MARGIN)) < 0.1;
+const isLeft = Math.abs(p.x - MARGIN) < 0.1; const isRight = Math.abs(p.x - (L - MARGIN)) < 0.1;
+if (isTop) return p.x; if (isRight) return L + p.y; if (isBottom) return L + W + (L - p.x); if (isLeft) return (L * 2) + W + (W - p.y); return 0;
+}
+allPoints.sort((a,b)=> getPerimeterDist(a) - getPerimeterDist(b));
+const sleeves = getActiveSleeves();
+let finalSleeves = { top: 0, bottom: 0, left: 0, right: 0 };
+if (document.querySelector('#sleevesSeg button.active').dataset.val === 'tak') {
+if(sleeves.top) finalSleeves.top = parseFloat(slMap.top.input.value) || 0;
+if(sleeves.bottom) finalSleeves.bottom = parseFloat(slMap.bottom.input.value) || 0;
+if(sleeves.left) finalSleeves.left = parseFloat(slMap.left.input.value) || 0;
+if(sleeves.right) finalSleeves.right = parseFloat(slMap.right.input.value) || 0;
+}
+return { L, W, spacing, horizCount: horiz.count, vertCount: vert.count, total: allPoints.length, points: allPoints, activeSides: activeSides, activeSleeves: finalSleeves };
+}
+function calculatePrice(result) {
+const qty = parseInt(qtyInput.value) || 1;
+const materialOpt = materialSelect.options[materialSelect.selectedIndex];
+const materialStr = materialOpt.value; const finish = finishSelect.value;
+const opaski = zipTiesCheck.checked; const projekt = designCheck.checked;
+const designPrice = parseFloat(designPriceVal.value) || 0;
+let width = result.W; let height = result.L;
+let size_single = (width * height) / 10000; let size = size_single * qty;
+let perimeter = (width * 2 + height * 2) / 100; let perimeterRekaw = 0;
+if (result.activeSleeves.top > 0) perimeterRekaw += height / 100;
+if (result.activeSleeves.bottom > 0) perimeterRekaw += height / 100;
+if (result.activeSleeves.left > 0) perimeterRekaw += width / 100;
+if (result.activeSleeves.right > 0) perimeterRekaw += width / 100;
+let price = 0; let additionalPrice = 0;
+if (materialStr === 'laminowany' && finish === 'cięty') { if (size <= 30) { price = 28; additionalPrice = perimeterRekaw * 6; } else if (size <= 100) { price = 21; additionalPrice = perimeterRekaw * 5; } else { price = 15; additionalPrice = perimeterRekaw * 4; } }
+else if (materialStr === 'laminowany' && finish === 'zgrzewany') { if (size <= 30) { price = 30; additionalPrice = perimeterRekaw * 6; } else if (size <= 100) { price = 21; additionalPrice = perimeterRekaw * 5; } else { price = 15; additionalPrice = perimeterRekaw * 4; } }
+else if (materialStr === 'powlekany' && finish === 'cięty') { if (size <= 30) { price = 28; additionalPrice = perimeterRekaw * 6; } else if (size <= 100) { price = 21; additionalPrice = perimeterRekaw * 5; } else { price = 18; additionalPrice = perimeterRekaw * 4; } }
+else if (materialStr === 'powlekany' && finish === 'zgrzewany') { if (size <= 30) { price = 30; additionalPrice = perimeterRekaw * 6; } else if (size <= 100) { price = 26; additionalPrice = perimeterRekaw * 5; } else { price = 23; additionalPrice = perimeterRekaw * 4; } }
+else if (materialStr === 'odblaskowy') { price = 60; }
+else if (materialStr === 'blockout' && finish === 'cięty') { if (size <= 30) { price = 30.8; additionalPrice = perimeterRekaw * 6; } else if (size <= 100) { price = 23.1; additionalPrice = perimeterRekaw * 5; } else { price = 19.8; additionalPrice = perimeterRekaw * 4; } }
+else if (materialStr === 'blockout' && finish === 'zgrzewany') { if (size <= 30) { price = 33; additionalPrice = perimeterRekaw * 6; } else if (size <= 100) { price = 28.6; additionalPrice = perimeterRekaw * 5; } else { price = 25.3; additionalPrice = perimeterRekaw * 4; } }
+let priceOczka = 0;
+if (opaski) { priceOczka = 2 * ((Math.round(width/50) + 1) + (Math.round(height/50) + 1)) - 4; }
+const activeDensityVal = document.querySelector('#densitySeg button.active').dataset.val;
+if (activeDensityVal === '25') { let dodatkowe_oczka = perimeter / 0.5; additionalPrice += 0.5 * dodatkowe_oczka; if (opaski) { priceOczka = 2 * ((Math.round(width/25) + 1) + (Math.round(height/25) + 1)) - 4; } }
+else if (activeDensityVal === 'brak') { price -= 5; }
+else if (activeDensityVal === 'custom' && opaski) { priceOczka = 2 * ((Math.round(width/50) + 1) + (Math.round(height/50) + 1)) - 4; }
+let widthPlus = Math.max(100, Math.ceil(width / 50) * 50); let heightPlus = Math.max(100, Math.ceil(height / 50) * 50);
+let size_singlePlus = (widthPlus * heightPlus) / 10000; let size_singlePlusPrice = (size_singlePlus - size_single) * 25;
+let cenaProjektu = projekt ? (designPrice / qty) : 0;
+let singlePrice = (price * size_single) + additionalPrice + cenaProjektu + priceOczka + size_singlePlusPrice;
+let totalPrice = singlePrice * qty;
+return Math.max(0, totalPrice);
+}
+function renderVisuals(result, animateEyelets){
+if(!result){ vizHolder.innerHTML = '<div class="empty-msg">Wprowadź poprawne parametry, aby zobaczyć podgląd.</div>'; return; }
+const isWelded = (finishSelect.value === 'zgrzewany');
+let extTop = result.activeSleeves.top || 0; let extBot = result.activeSleeves.bottom || 0;
+let extLeft = result.activeSleeves.left || 0; let extRight = result.activeSleeves.right || 0;
+if (isWelded) { if (result.activeSides.top && extTop === 0) extTop = 3; if (result.activeSides.bottom && extBot === 0) extBot = 3; if (result.activeSides.left && extLeft === 0) extLeft = 3; if (result.activeSides.right && extRight === 0) extRight = 3; }
+const totalL = result.L + extLeft + extRight; const totalW = result.W + extTop + extBot;
+const padding = 30; const maxW = 700, maxH = 400;
+const scale = Math.min((maxW - 2 * padding) / totalL, (maxH - 2 * padding) / totalW);
+const rw = result.L * scale; const rh = result.W * scale;
+const vbW = totalL * scale + 2 * padding; const vbH = totalW * scale + 2 * padding;
+const ox = padding + extLeft * scale; const oy = padding + extTop * scale;
+let visuals = '';
+if (isWelded) {
+if (result.activeSides.top && result.activeSleeves.top === 0) visuals += `<rect x="${ox}" y="${oy - 3*scale}" width="${rw}" height="${3*scale}" fill="rgba(0,0,0,0.03)" stroke="#b0b0b0" stroke-width="1.5" stroke-dasharray="4,4" />`;
+if (result.activeSides.bottom && result.activeSleeves.bottom === 0) visuals += `<rect x="${ox}" y="${oy + rh}" width="${rw}" height="${3*scale}" fill="rgba(0,0,0,0.03)" stroke="#b0b0b0" stroke-width="1.5" stroke-dasharray="4,4" />`;
+if (result.activeSides.left && result.activeSleeves.left === 0) visuals += `<rect x="${ox - 3*scale}" y="${oy}" width="${3*scale}" height="${rh}" fill="rgba(0,0,0,0.03)" stroke="#b0b0b0" stroke-width="1.5" stroke-dasharray="4,4" />`;
+if (result.activeSides.right && result.activeSleeves.right === 0) visuals += `<rect x="${ox + rw}" y="${oy}" width="${3*scale}" height="${rh}" fill="rgba(0,0,0,0.03)" stroke="#b0b0b0" stroke-width="1.5" stroke-dasharray="4,4" />`;
+}
+const sleeveFill = "rgba(0,0,0,0.08)"; const sleeveStroke = "#9a9990";
+if (result.activeSleeves.top > 0) visuals += `<rect x="${ox}" y="${oy - result.activeSleeves.top * scale}" width="${rw}" height="${result.activeSleeves.top * scale}" fill="${sleeveFill}" stroke="${sleeveStroke}" stroke-width="1.5" stroke-dasharray="4,4" />`;
+if (result.activeSleeves.bottom > 0) visuals += `<rect x="${ox}" y="${oy + rh}" width="${rw}" height="${result.activeSleeves.bottom * scale}" fill="${sleeveFill}" stroke="${sleeveStroke}" stroke-width="1.5" stroke-dasharray="4,4" />`;
+if (result.activeSleeves.left > 0) visuals += `<rect x="${ox - result.activeSleeves.left * scale}" y="${oy}" width="${result.activeSleeves.left * scale}" height="${rh}" fill="${sleeveFill}" stroke="${sleeveStroke}" stroke-width="1.5" stroke-dasharray="4,4" />`;
+if (result.activeSleeves.right > 0) visuals += `<rect x="${ox + rw}" y="${oy}" width="${result.activeSleeves.right * scale}" height="${rh}" fill="${sleeveFill}" stroke="${sleeveStroke}" stroke-width="1.5" stroke-dasharray="4,4" />`;
+let sideLines = '';
+const sides = [ {k:'top', x1:ox, y1:oy, x2:ox+rw, y2:oy}, {k:'bottom', x1:ox, y1:oy+rh, x2:ox+rw, y2:oy+rh}, {k:'left', x1:ox, y1:oy, x2:ox, y2:oy+rh}, {k:'right', x1:ox+rw, y1:oy, x2:ox+rw, y2:oy+rh} ];
+sides.forEach(s=>{ const active = result.activeSides[s.k]; sideLines += `<line x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" stroke="${active ? 'var(--green-darker)' : '#d8d6cf'}" stroke-width="${active?3:2}" stroke-dasharray="${active?'none':'6,5'}" />`; });
+let circles = '';
+if (document.querySelector('#densitySeg button.active').dataset.val !== 'brak') {
+const delayStep = Math.max(35, Math.min(140, 900/Math.max(result.points.length,1)));
+result.points.forEach((p, i)=>{ const cx = ox + p.x*scale; const cy = oy + p.y*scale;
+circles += `<circle cx="${cx}" cy="${cy}" r="6" fill="#fff" stroke="var(--green-darker)" stroke-width="2" class="eyelet" style="animation-delay:${i*delayStep}ms"></circle><circle cx="${cx}" cy="${cy}" r="2.2" fill="var(--green-darker)" class="eyelet" style="animation-delay:${i*delayStep}ms"></circle>`; });
+}
+vizHolder.innerHTML = `<svg viewBox="0 0 ${vbW} ${vbH}" xmlns="http://www.w3.org/2000/svg"><style>.eyelet{transform-box:fill-box;transform-origin:center;}${animateEyelets ? `.eyelet{opacity:0;animation:popIn .4s ease-out forwards;}@keyframes popIn{0%{opacity:0;transform:scale(0.2);}70%{opacity:1;transform:scale(1.3);}100%{opacity:1;transform:scale(1);}}` : `.eyelet{opacity:1;transform:scale(1);}`}</style><rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" fill="#f2f7ea" />${visuals}${sideLines}${circles}</svg>`;
+}
+function updateNumbersOnly() {
+if(!currentGeometry){ ['totalCount','totalCountSum','areaCount','weightCount','priceCountNetto','priceCountBrutto','vertCount','horizCount','prodPrintSize','prodRoll','prodPanels'].forEach(id=>document.getElementById(id).textContent='–'); return; }
+const qty = parseInt(qtyInput.value) || 1; const finish = finishSelect.value;
+const materialOpt = materialSelect.options[materialSelect.selectedIndex]; const grammage = parseFloat(materialOpt.dataset.weight);
+const baseArea = (currentGeometry.L * currentGeometry.W) / 10000;
+let extTop = currentGeometry.activeSleeves.top || 0; let extBot = currentGeometry.activeSleeves.bottom || 0;
+let extLeft = currentGeometry.activeSleeves.left || 0; let extRight = currentGeometry.activeSleeves.right || 0;
+if (finish === 'zgrzewany') { if (currentGeometry.activeSides.top && extTop === 0) extTop = 3; if (currentGeometry.activeSides.bottom && extBot === 0) extBot = 3; if (currentGeometry.activeSides.left && extLeft === 0) extLeft = 3; if (currentGeometry.activeSides.right && extRight === 0) extRight = 3; }
+let printX = currentGeometry.L + extLeft + extRight; let printY = currentGeometry.W + extTop + extBot;
+let areaForWeight = (printX / 100) * (printY / 100); const weightInKg = (areaForWeight * grammage * qty) / 1000;
+const finalPriceNetto = calculatePrice(currentGeometry); const finalPriceBrutto = finalPriceNetto * 1.23;
+const densityBtnVal = document.querySelector('#densitySeg button.active').dataset.val;
+const oneTotal = (densityBtnVal === 'brak') ? 0 : currentGeometry.total;
+document.getElementById('totalCount').textContent = oneTotal;
+document.getElementById('totalCountSum').textContent = 'suma nakładu: ' + (oneTotal * qty);
+document.getElementById('areaCount').textContent = (baseArea * qty).toFixed(2);
+document.getElementById('weightCount').textContent = weightInKg.toFixed(2);
+document.getElementById('priceCountNetto').textContent = finalPriceNetto.toFixed(2).replace('.', ',');
+document.getElementById('priceCountBrutto').textContent = 'brutto: ' + finalPriceBrutto.toFixed(2).replace('.', ',') + ' zł';
+const showVert = currentGeometry.activeSides.left || currentGeometry.activeSides.right; const showHoriz = currentGeometry.activeSides.top || currentGeometry.activeSides.bottom;
+if (densityBtnVal === 'brak') { document.getElementById('vertCount').textContent = '0'; document.getElementById('horizCount').textContent = '0'; }
+else { document.getElementById('vertCount').textContent = showVert ? currentGeometry.vertCount : '0'; document.getElementById('horizCount').textContent = showHoriz ? currentGeometry.horizCount : '0'; }
+document.getElementById('prodPrintSize').textContent = `${printX} × ${printY} cm`;
+let minDim = Math.min(printX, printY); let rolls = [160, 320]; let bestRoll = rolls.find(r => r >= minDim);
+if (bestRoll) { let waste = bestRoll - minDim; document.getElementById('prodRoll').textContent = `${bestRoll} cm (odpad: ${waste.toFixed(0)} cm)`; document.getElementById('prodPanels').textContent = `1 szt. (bez łączeń)`; }
+else { let panelCount = Math.ceil((minDim - 3) / 317); document.getElementById('prodRoll').textContent = `Brak (max 320 cm)`; document.getElementById('prodPanels').textContent = `Wymagany (${panelCount} bryty)`; }
+}
+function updateGeometry(animateEyelets = true) { currentGeometry = computeAll(); renderVisuals(currentGeometry, animateEyelets); updateNumbersOnly(); }
+updateGeometry(true);
+})();
+</script>
+</body>
+</html>
