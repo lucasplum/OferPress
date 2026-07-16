@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konwerter DPI — OferPress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="header-placeholder"></header>
+<div class="hero">
+<div class="hero-badge"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<h1>Konwerter i Kalkulator DPI</h1>
+<p>Przelicz jednostki, sprawdź wymaganą rozdzielczość, oszacuj rozmiar pliku i wielkość tekstu na projekcie.</p>
+</div>
+<main>
+  <!-- KOLUMNA 1: PARAMETRY -->
+  <div class="card">
+    <h2>Parametry grafiki i rozmieszczenia</h2>
+    <div class="field row-2col">
+      <div><label>Szerokość</label><input type="number" id="widthVal" value="100" min="0.1" step="0.1"></div>
+      <div><label>Wysokość</label><input type="number" id="heightVal" value="50" min="0.1" step="0.1"></div>
+    </div>
+    <div class="field">
+      <label>Jednostka wprowadzania</label>
+      <select id="unitSel">
+        <option value="cm" selected>Centymetry (cm)</option>
+        <option value="mm">Milimetry (mm)</option>
+        <option value="inch">Cale (inch)</option>
+      </select>
+    </div>
+    <div class="field row-2col">
+      <div><label>DPI pliku (rozdzielczość)</label><input type="number" id="dpi" value="150" min="1"></div>
+      <div><label>Odległość oglądania (m)</label><input type="number" id="dist" value="100" min="0.1" step="0.1"></div>
+    </div>
+    <div class="field">
+      <label>Głębia koloru (szacowanie wagi)</label>
+      <select id="depthSel">
+        <option value="24">RGB 8-bit (24 bpp)</option>
+        <option value="32">RGB 8-bit + Alpha (32 bpp)</option>
+        <option value="32cmyk">CMYK 8-bit (32 bpp)</option>
+        <option value="48">RGB 16-bit (48 bpp)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- KOLUMNA 2: WYNIKI -->
+  <div>
+    <div class="results-top" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="stat alt"><div class="num" id="pxW">–</div><div class="lbl">Szerokość (px)</div></div>
+      <div class="stat alt"><div class="num" id="pxH">–</div><div class="lbl">Wysokość (px)</div></div>
+      <div class="stat highlight"><div class="num" id="reqDpi">–</div><div class="lbl">Zalecane min DPI</div></div>
+      <div class="stat alt"><div class="num" id="fileSize">–</div><div class="lbl">Rozmiar pliku</div></div>
+    </div>
+
+    <!-- NOWY BLOK: Kalkulator wielkości tekstu -->
+    <div class="card" style="margin-top:20px; background:#fdfdfc;">
+      <h2>Wielkość liter i czytelność tekstu</h2>
+      <div class="prod-grid">
+        <div class="prod-item"><div class="prod-val" id="textMin">–</div><div class="prod-lbl">Minimalna wys. (cm)</div></div>
+        <div class="prod-item"><div class="prod-val" id="textOpt">–</div><div class="prod-lbl">Optymalna wys. (cm)</div></div>
+        <div class="prod-item"><div class="prod-val" id="textDist">–</div><div class="prod-lbl">Dla odległości (m)</div></div>
+      </div>
+      <p style="font-size:13px; line-height:1.5; color:var(--ink-soft); margin-top:14px; margin-bottom:0;">
+      *Wartości zaokrąglone dla fontów bezszeryfowych. Oznaczają minimalną i zalecaną wysokość fizyczną, jaką powinna mieć pojedyncza duża litera z widocznego z odległości napisu.
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:20px; background:#fdfdfc;">
+      <h2>Przelicznik formatu pliku</h2>
+      <div class="prod-grid">
+        <div class="prod-item"><div class="prod-val" id="convCm">–</div><div class="prod-lbl">Szer × Wys (cm)</div></div>
+        <div class="prod-item"><div class="prod-val" id="convMm">–</div><div class="prod-lbl">Szer × Wys (mm)</div></div>
+        <div class="prod-item"><div class="prod-val" id="convIn">–</div><div class="prod-lbl">Szer × Wys (inch)</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="header.js"></script>
+<script>
+initHeader('kalkulator-dpi.html');
+const widthVal=document.getElementById('widthVal'), heightVal=document.getElementById('heightVal'), unitSel=document.getElementById('unitSel');
+const dpi=document.getElementById('dpi'), dist=document.getElementById('dist'), depthSel=document.getElementById('depthSel');
+
+function toCm(val, unit){
+  if(unit==='cm') return val;
+  if(unit==='mm') return val/10;
+  if(unit==='inch') return val*2.54;
+  return val;
+}
+function calc(){
+  const w = parseFloat(widthVal.value)||0, h = parseFloat(heightVal.value)||0, u = unitSel.value;
+  const wCm = toCm(w, u), hCm = toCm(h, u);
+  const d = parseFloat(dpi.value)||0, distVal = parseFloat(dist.value)||1;
+  const depth = depthSel.value;
+  const bpp = (depth==='24')?24:(depth==='32'||depth==='32cmyk')?32:(depth==='48')?48:24;
+
+  if(wCm>0 && hCm>0 && d>0){
+    const wPx = Math.round((wCm/2.54)*d), hPx = Math.round((hCm/2.54)*d);
+    document.getElementById('pxW').textContent = wPx;
+    document.getElementById('pxH').textContent = hPx;
+    const mb = (wPx * hPx * (bpp/8) / 1024 / 1024).toFixed(1);
+    document.getElementById('fileSize').textContent = mb + ' MB';
+  } else {
+    document.getElementById('pxW').textContent='–'; document.getElementById('pxH').textContent='–'; document.getElementById('fileSize').textContent='–';
+  }
+  
+  // Stare DPI
+  document.getElementById('reqDpi').textContent = (1720 / distVal).toFixed(0) + ' dpi';
+  
+  // Przelicznik jednostek
+  document.getElementById('convCm').textContent = `${wCm.toFixed(1)} × ${hCm.toFixed(1)}`;
+  document.getElementById('convMm').textContent = `${(wCm*10).toFixed(0)} × ${(hCm*10).toFixed(0)}`;
+  document.getElementById('convIn').textContent = `${(wCm/2.54).toFixed(2)} × ${(hCm/2.54).toFixed(2)}`;
+  
+  // Obliczenia czytelności liter
+  document.getElementById('textMin').textContent = (distVal / 3.3).toFixed(1) + ' cm';
+  document.getElementById('textOpt').textContent = (distVal / 2).toFixed(1) + ' cm';
+  document.getElementById('textDist').textContent = distVal + ' m';
+}
+[widthVal,heightVal,unitSel,dpi,dist,depthSel].forEach(i=>i.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
