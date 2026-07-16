@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Wagi i Logistyki — OferPress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="header-placeholder"></header>
+<div class="hero">
+<div class="hero-badge"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<h1>Kalkulator Wagi Poligraficznej</h1>
+<p>Oblicz wagę wydruku na podstawie formatu i gramatury oraz zaplanuj pakiety do wysyłki.</p>
+</div>
+<main>
+<!-- KOLUMNA 1: PARAMETRY -->
+<div class="card">
+  <h2>Dane zlecenia</h2>
+  
+  <div class="field">
+    <label>Format użytku</label>
+    <select id="formatSel">
+      <option value="210,297">A4 (210 × 297 mm)</option>
+      <option value="148,210" selected>A5 (148 × 210 mm)</option>
+      <option value="105,148">A6 (105 × 148 mm)</option>
+      <option value="176,250">B5 (176 × 250 mm)</option>
+      <option value="99,210">DL (99 × 210 mm)</option>
+      <option value="custom">Własny rozmiar...</option>
+    </select>
+  </div>
+  
+  <div class="field row-2col" id="customFmtWrap" style="display:none;">
+    <div><label>Szerokość (mm)</label><input type="number" id="widthVal" value="100" min="1"></div>
+    <div><label>Wysokość (mm)</label><input type="number" id="heightVal" value="100" min="1"></div>
+  </div>
+
+  <div class="field row-2col">
+    <div>
+      <label>Gramatura papieru</label>
+      <select id="gramSel">
+        <option value="90">90 g/m² (offset/kreda)</option>
+        <option value="130" selected>130 g/m² (kreda cienka)</option>
+        <option value="150">150 g/m² (kreda)</option>
+        <option value="200">200 g/m² (kreda)</option>
+        <option value="250">250 g/m² (kreda okładka)</option>
+        <option value="300">300 g/m² (kreda)</option>
+        <option value="350">350 g/m² (kreda sztywna/wizytówka)</option>
+        <option value="custom">Własna...</option>
+      </select>
+    </div>
+    <div id="customGramWrap" style="display:none;">
+      <label>Podaj (g/m²)</label><input type="number" id="customGram" value="100" min="1">
+    </div>
+  </div>
+
+  <div class="field row-2col">
+    <div>
+      <label>Ilość kartek w sztuce</label>
+      <input type="number" id="pagesInput" value="1" min="1" title="Dla ulotki = 1. Dla katalogu 16 str. = 8 kartek.">
+    </div>
+    <div>
+      <label>Nakład całkowity</label>
+      <input type="number" id="qtyInput" value="1000" min="1" step="50">
+    </div>
+  </div>
+
+  <div class="field row-2col" style="margin-top:24px; border-top:1px dashed var(--line); padding-top:18px;">
+    <div><label>Maksymalna waga paczki</label><select id="packMax"><option value="30">30 kg (Kurier Standard)</option><option value="500">500 kg (Paleta mała)</option><option value="800">800 kg (Paleta duża)</option></select></div>
+    <div><label>Waga 1 kartonu (kg)</label><input type="number" id="boxWeight" value="0.4" min="0" step="0.1"></div>
+  </div>
+</div>
+
+<!-- KOLUMNA 2: WYNIKI -->
+<div>
+  <div class="results-top">
+    <div class="stat highlight wide"><div class="num"><span id="totalWeight">–</span><span style="font-size:18px;"> kg</span></div><div class="sub-num" id="totalWeightNet">netto: – kg</div><div class="lbl">Szacunkowa waga brutto</div></div>
+    <div class="stat wide"><div class="num" id="packCount">–</div><div class="lbl">Wymaganych paczek / palet</div></div>
+  </div>
+
+  <div class="card" style="margin-top: 30px;">
+    <h2>Parametry logistyczne</h2>
+    <div class="prod-grid">
+      <div class="prod-item"><div class="prod-val" id="singleWeight">–</div><div class="prod-lbl">Waga 1 szt. (egz.)</div></div>
+      <div class="prod-item"><div class="prod-val" id="areaTotal">–</div><div class="prod-lbl">Masa papieru / 1000 szt</div></div>
+      <div class="prod-item"><div class="prod-val" id="boxTotalWeight">–</div><div class="prod-lbl">Suma wagi kartonów</div></div>
+    </div>
+    
+    <button class="calc-btn" id="addToCartBtn" style="width:100%; margin-top:20px; padding:14px; font-size:14px;">+ Dodaj do zestawienia wyceny</button>
+  </div>
+</div>
+</main>
+<script src="header.js"></script>
+<script>
+initHeader('kalkulator-wagi.html');
+const formatSel=document.getElementById('formatSel'), customFmtWrap=document.getElementById('customFmtWrap'), wVal=document.getElementById('widthVal'), hVal=document.getElementById('heightVal');
+const gramSel=document.getElementById('gramSel'), customGramWrap=document.getElementById('customGramWrap'), customGram=document.getElementById('customGram');
+const pagesInput=document.getElementById('pagesInput'), qtyInput=document.getElementById('qtyInput'), packMax=document.getElementById('packMax'), boxWeight=document.getElementById('boxWeight');
+
+let lastNetto=0, lastBrutto=0;
+
+function calc() {
+  let w=0, h=0, g=0;
+  
+  if(formatSel.value === 'custom'){ customFmtWrap.style.display='grid'; w=parseFloat(wVal.value)||0; h=parseFloat(hVal.value)||0; }
+  else { customFmtWrap.style.display='none'; const p=formatSel.value.split(','); w=parseFloat(p[0]); h=parseFloat(p[1]); }
+  
+  if(gramSel.value === 'custom'){ customGramWrap.style.display='block'; g=parseFloat(customGram.value)||0; }
+  else { customGramWrap.style.display='none'; g=parseFloat(gramSel.value)||0; }
+  
+  const kartek = parseInt(pagesInput.value)||1, naklad = parseInt(qtyInput.value)||0;
+  const maxPac = parseFloat(packMax.value)||30, wagaKartonu = parseFloat(boxWeight.value)||0;
+
+  if(w>0 && h>0 && g>0 && naklad>0 && kartek>0) {
+    const waga1szt_kg = (w/1000) * (h/1000) * (g/1000) * kartek;
+    const wagaNetto = waga1szt_kg * naklad;
+    
+    // Szacowanie paczek (najpierw po netto zeby wiedziec ile kartonow)
+    let iloscPaczek = Math.ceil(wagaNetto / (maxPac - wagaKartonu));
+    if(iloscPaczek < 1) iloscPaczek = 1;
+    
+    const wagaBrutto = wagaNetto + (iloscPaczek * wagaKartonu);
+    
+    lastNetto = wagaNetto;
+    lastBrutto = wagaBrutto;
+
+    document.getElementById('totalWeight').textContent = wagaBrutto.toFixed(1);
+    document.getElementById('totalWeightNet').textContent = 'netto (sam papier): ' + wagaNetto.toFixed(1) + ' kg';
+    document.getElementById('packCount').textContent = iloscPaczek;
+    
+    let singText = waga1szt_kg < 0.1 ? (waga1szt_kg*1000).toFixed(1) + ' g' : waga1szt_kg.toFixed(3) + ' kg';
+    document.getElementById('singleWeight').textContent = singText;
+    document.getElementById('areaTotal').textContent = (waga1szt_kg * 1000).toFixed(1) + ' kg';
+    document.getElementById('boxTotalWeight').textContent = (iloscPaczek * wagaKartonu).toFixed(1) + ' kg';
+  } else {
+    lastNetto = 0; lastBrutto = 0;
+    ['totalWeight','packCount','singleWeight','areaTotal','boxTotalWeight'].forEach(id=>document.getElementById(id).textContent='–');
+    document.getElementById('totalWeightNet').textContent = 'netto: – kg';
+  }
+}
+
+[formatSel, wVal, hVal, gramSel, customGram, pagesInput, qtyInput, packMax, boxWeight].forEach(i=>i.addEventListener('input', calc));
+calc();
+
+document.getElementById('addToCartBtn').addEventListener('click', () => {
+  if(lastNetto <= 0) { alert('Brak poprawnych danych do dodania.'); return; }
+  const qty = parseInt(qtyInput.value);
+  const fmt = formatSel.value === 'custom' ? `${wVal.value}x${hVal.value}mm` : formatSel.options[formatSel.selectedIndex].text;
+  const gramatura = gramSel.value === 'custom' ? customGram.value : gramSel.value;
+  
+  addToCart({
+    title: `Druk nakładu: ${qty} szt.`,
+    desc: `Format: ${fmt}, Gramatura: ${gramatura}g, Kartek: ${pagesInput.value}. Wyliczona waga uwzględnia paczkowanie brutto.`,
+    weight: lastBrutto, /* To zawsze przekaże pełną wagę, uwzględniającą kartony */
+    price: 0
+  });
+});
+</script>
+</body>
+</html>

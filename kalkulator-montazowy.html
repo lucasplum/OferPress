@@ -45,7 +45,10 @@
 <div class="field" style="margin:0;"><label>Margines krawędzi (mm)</label><input type="number" id="marginInputRoll" value="10" min="0" step="0.5"></div>
 <div class="field" style="margin:0;"><label>Odstęp (mm)</label><input type="number" id="gapInputRoll" value="0" min="0" step="0.5"></div>
 </div></details>
-</div></div></div>
+</div>
+<!-- Dodany przycisk dodawania do zestawienia -->
+<button class="calc-btn" id="addToCartBtn" style="width:100%; margin-top:20px; padding:14px; font-size:14px;">+ Dodaj parametry montażu do zestawienia</button>
+</div></div>
 <!-- KOLUMNA 2: WYNIKI -->
 <div>
 <div class="results-top">
@@ -65,8 +68,10 @@
 <div class="prod-item"><div class="prod-val" id="dtpNet">–</div><div class="prod-lbl">Wymiar netto</div></div>
 <div class="prod-item"><div class="prod-val" id="dtpBrut">–</div><div class="prod-lbl">Wymiar brutto (spad)</div></div>
 <div class="prod-item"><div class="prod-val" id="dtpOrient">–</div><div class="prod-lbl">Typ montażu</div></div>
-</div></div>
 </div>
+</div>
+</div>
+</main>
 </main>
 <script src="header.js"></script>
 <script>
@@ -98,9 +103,28 @@ vizBox.addEventListener('mousedown',e=>{isD=true;sY=e.pageY-vizBox.offsetTop;sT=
 vizBox.addEventListener('mouseleave',()=>isD=false);
 vizBox.addEventListener('mouseup',()=>isD=false);
 vizBox.addEventListener('mousemove',e=>{if(!isD)return;e.preventDefault();vizBox.scrollTop=sT-(e.pageY-vizBox.offsetTop-sY);});
-function render(){ const mode=document.querySelector('#modeSeg button.active').dataset.val,res=(mode==='sheet')?cSheet():cRoll(),wh=document.getElementById('warnHolder'),vt=document.getElementById('vizTitle'); if(res.error){wh.innerHTML=`<div class="warn">${res.error}</div>`;['resSheets','resPerSheet','resUtil','resSurplus','dtpNet','dtpBrut','dtpOrient'].forEach(i=>document.getElementById(i).textContent='–');vizBox.className='';vizBox.innerHTML='';vt.textContent='Podgląd';return;} wh.innerHTML=''; if(res.mode==='sheet'){vt.textContent='Podgląd montażu';vizBox.className='';vizBox.innerHTML=bSVG(res);document.getElementById('resSheets').textContent=res.sh;document.getElementById('stat1Label').textContent='Arkuszy';document.getElementById('resPerSheet').textContent=res.ch.count;document.getElementById('stat2Label').textContent='Użytków/ark';document.getElementById('resUtil').textContent=fmt(res.ut)+'%';document.getElementById('stat3Label').textContent='Wykorzyst.';document.getElementById('resSurplus').textContent=res.sp;document.getElementById('stat4Label').textContent='Nadm.';document.getElementById('dtpNet').textContent=`${res.u.w}×${res.u.h} mm`;document.getElementById('dtpBrut').textContent=`${fmt(res.ch.bW)}×${fmt(res.ch.bH)} mm`;document.getElementById('dtpOrient').textContent=res.ch.or;} else {vt.textContent='Podgląd rolki';vizBox.className='viz-scroll';vizBox.innerHTML=`<div class="dim-badge">Długość: ${Math.round(res.len)} mm</div>`+rSVG(res);document.getElementById('resSheets').textContent=fmt(res.lenM,2);document.getElementById('stat1Label').textContent='Dług. (m)';document.getElementById('resPerSheet').textContent=res.ic;document.getElementById('stat2Label').textContent='Użytków';document.getElementById('resUtil').textContent=fmt(res.ut)+'%';document.getElementById('stat3Label').textContent='Wykorzyst.';document.getElementById('resSurplus').textContent=Math.round(res.Rw);document.getElementById('stat4Label').textContent='Szer. (mm)';document.getElementById('dtpNet').textContent=`Mieszany (${rollJobs.length})`;document.getElementById('dtpBrut').textContent=`Spad: ${document.getElementById('bleedInputRoll').value} mm`;document.getElementById('dtpOrient').textContent='Rolka';} localStorage.setItem('montazState',JSON.stringify({mount:mountSelected,usage:usageSelected})); }
+function render(){ const mode=document.querySelector('#modeSeg button.active').dataset.val,res=(mode==='sheet')?cSheet():cRoll(),wh=document.getElementById('warnHolder'),vt=document.getElementById('vizTitle'); if(res.error){wh.innerHTML=`<div class="warn">${res.error}</div>`;['resSheets','resPerSheet','resUtil','resSurplus','dtpNet','dtpBrut','dtpOrient'].forEach(i=>document.getElementById(i).textContent='–');vizBox.className='';vizBox.innerHTML='';vt.textContent='Podgląd';return;} wh.innerHTML=''; if(res.mode==='sheet'){vt.textContent='Podgląd montażu';vizBox.className='';vizBox.innerHTML=bSVG(res);document.getElementById('resSheets').textContent=res.sh;document.getElementById('stat1Label').textContent='Arkuszy';document.getElementById('resPerSheet').textContent=res.ch.count;document.getElementById('stat2Label').textContent='Użytków';document.getElementById('resUtil').textContent=fmt(res.ut)+'%';document.getElementById('stat3Label').textContent='Wykorzystanie';document.getElementById('resSurplus').textContent=res.sp;document.getElementById('stat4Label').textContent='Nadmiarowe użytki';document.getElementById('dtpNet').textContent=`${res.u.w}×${res.u.h} mm`;document.getElementById('dtpBrut').textContent=`${fmt(res.ch.bW)}×${fmt(res.ch.bH)} mm`;document.getElementById('dtpOrient').textContent=res.ch.or;} else {vt.textContent='Podgląd rolki';vizBox.className='viz-scroll';vizBox.innerHTML=`<div class="dim-badge">Długość: ${Math.round(res.len)} mm</div>`+rSVG(res);document.getElementById('resSheets').textContent=fmt(res.lenM,2);document.getElementById('stat1Label').textContent='Dług. (m)';document.getElementById('resPerSheet').textContent=res.ic;document.getElementById('stat2Label').textContent='Użytków';document.getElementById('resUtil').textContent=fmt(res.ut)+'%';document.getElementById('stat3Label').textContent='Wykorzyst.';document.getElementById('resSurplus').textContent=Math.round(res.Rw);document.getElementById('stat4Label').textContent='Szer. (mm)';document.getElementById('dtpNet').textContent=`Mieszany (${rollJobs.length})`;document.getElementById('dtpBrut').textContent=`Spad: ${document.getElementById('bleedInputRoll').value} mm`;document.getElementById('dtpOrient').textContent='Rolka';} localStorage.setItem('montazState',JSON.stringify({mount:mountSelected,usage:usageSelected})); }
 ['bleedInput','marginInput','gapInput','qtyInput','rollWidthInput','bleedInputRoll','marginInputRoll','gapInputRoll'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 render();
+document.getElementById('addToCartBtn').addEventListener('click', () => {
+  const mode = document.querySelector('#modeSeg button.active').dataset.val;
+  let title = '';
+  let desc = '';
+  if(mode === 'sheet') {
+     title = 'Montaż: Druk arkuszowy';
+     desc = `Wymiar użytku: ${document.getElementById('dtpNet').textContent}. Do druku niezbędne jest zużycie minimum ${document.getElementById('resSheets').textContent} szt. arkuszy.`;
+  } else {
+     title = 'Montaż: Druk na rolce';
+     desc = `Zadruk rolki o szer. ${document.getElementById('resSurplus').textContent} mm. Bieżące metry zlecenia (długość na ploterze): ${document.getElementById('resSheets').textContent} m.`;
+  }
+  
+  addToCart({
+     title: title,
+     desc: desc,
+     price: 0,
+     weight: 0
+  });
+});
 })();
 </script>
 </body>

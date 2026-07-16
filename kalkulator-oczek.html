@@ -86,6 +86,7 @@
 <label class="checkbox-label" style="margin-bottom:0!important;"><input type="checkbox" id="designCheck"> Projekt graficzny (zł):</label>
 <input type="number" id="designPriceVal" value="50" min="0" disabled style="width:80px; height:34px; padding:4px 8px;">
 </div></div>
+<button class="calc-btn" id="addToCartBtn" style="width:100%; margin-top:20px; padding:14px; font-size:14px;">+ Dodaj do zestawienia wyceny</button>
 </div>
 </div>
 <!-- KOLUMNA 2: WYNIKI -->
@@ -148,6 +149,21 @@ function renderVisuals(r,anim){ if(!r){ vizHolder.innerHTML='<div class="empty-m
 function updateNumbersOnly(){ if(!validate()||!currentGeometry){ ['totalCount','totalCountSum','areaCount','weightCount','priceCountNetto','priceCountBrutto','vertCount','horizCount','prodPrintSize','prodRoll','prodPanels','bomList'].forEach(id=>{const e=document.getElementById(id); if(e)e.textContent='–';}); return; } const qty=parseInt(qtyInput.value)||1,fin=finishSelect.value,mOpt=materialSelect.options[materialSelect.selectedIndex],gr=parseFloat(mOpt.dataset.weight),bA=(currentGeometry.L*currentGeometry.W)/10000; let eT=currentGeometry.activeSleeves.top||0,eB=currentGeometry.activeSleeves.bottom||0,eL=currentGeometry.activeSleeves.left||0,eR=currentGeometry.activeSleeves.right||0; if(fin==='zgrzewany'){ if(currentGeometry.activeSides.top&&eT===0)eT=3; if(currentGeometry.activeSides.bottom&&eB===0)eB=3; if(currentGeometry.activeSides.left&&eL===0)eL=3; if(currentGeometry.activeSides.right&&eR===0)eR=3; } let pX=currentGeometry.L+eL+eR,pY=currentGeometry.W+eT+eB,aW=(pX/100)*(pY/100),wKg=(aW*gr*qty)/1000; const np=calculatePrice(currentGeometry),nb=np*1.23,adv=document.querySelector('#densitySeg button.active').dataset.val,ot=(adv==='brak')?0:currentGeometry.total; document.getElementById('totalCount').textContent=ot; document.getElementById('totalCountSum').textContent='suma nakładu: '+(ot*qty); document.getElementById('areaCount').textContent=(bA*qty).toFixed(2); document.getElementById('weightCount').textContent=wKg.toFixed(2); document.getElementById('priceCountNetto').textContent=np.toFixed(2).replace('.',','); document.getElementById('priceCountBrutto').textContent='brutto: '+nb.toFixed(2).replace('.',',')+' zł'; const sv=currentGeometry.activeSides.left||currentGeometry.activeSides.right,sh=currentGeometry.activeSides.top||currentGeometry.activeSides.bottom; if(adv==='brak'){document.getElementById('vertCount').textContent='0';document.getElementById('horizCount').textContent='0';} else {document.getElementById('vertCount').textContent=sv?currentGeometry.vertCount:'0';document.getElementById('horizCount').textContent=sh?currentGeometry.horizCount:'0';} document.getElementById('prodPrintSize').textContent=`${pX} × ${pY} cm`; let mD=Math.min(pX,pY),rl=[160,320],bR=rl.find(r=>r>=mD),wst=0; if(bR){wst=bR-mD;document.getElementById('prodRoll').textContent=`${bR} cm (odpad: ${wst.toFixed(0)} cm)`;document.getElementById('prodPanels').textContent=`1 szt. (bez łączeń)`;} else {let pc=Math.ceil((mD-3)/317);document.getElementById('prodRoll').textContent=`Brak (max 320 cm)`;document.getElementById('prodPanels').textContent=`Wymagany (${pc} bryty)`;} saveState(); }
 function updateGeometry(a=true){ currentGeometry=computeAll(); renderVisuals(currentGeometry,a); updateNumbersOnly(); }
 updateGeometry(true);
+document.getElementById('addToCartBtn').addEventListener('click', () => {
+  if(!currentGeometry) { alert('Wprowadź najpierw wymiary.'); return; }
+  const qty = parseInt(document.getElementById('qtyInput').value)||1;
+  const pNetto = calculatePrice(currentGeometry);
+  const mOpt = document.getElementById('materialSelect').options[document.getElementById('materialSelect').selectedIndex];
+  const bA=(currentGeometry.L*currentGeometry.W)/10000;
+  const wKg=(bA * parseFloat(mOpt.dataset.weight) * qty)/1000;
+  
+  addToCart({
+    title: `Baner ${currentGeometry.L}x${currentGeometry.W} cm (${qty} szt.)`,
+    desc: `Materiał: ${mOpt.text}, Oczkowanie: ${document.querySelector('#densitySeg button.active').innerText}`,
+    price: pNetto,
+    weight: wKg
+  });
+});
 })();
 </script>
 </body>
