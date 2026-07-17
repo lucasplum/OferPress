@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porównywarka wycen — OferPress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="header-placeholder"></header>
+
+<div class="hero">
+    <div class="hero-badge"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <h1>Porównywarka Wycen</h1>
+    <p>Wczytaj wiele plików JSON z meta-danymi. System automatycznie porówna pozycje, zaznaczy różnice i wskaże najlepszą ofertę.</p>
+    
+    <input type="file" id="compareFiles" accept=".json" multiple style="display:none;" onchange="handleCompareFiles(event)">
+    <button class="calc-btn" onclick="document.getElementById('compareFiles').click()" style="padding: 14px 24px; font-size: 14px; margin-top: 10px;">+ Wczytaj pliki do porównania (.json)</button>
+    <button class="calc-btn btn-danger" onclick="clearAllComparisons()" style="padding: 14px 24px; font-size: 14px; margin-top: 10px; margin-left: 10px;">Wyczyść wszystkie</button>
+</div>
+
+<main style="max-width: 100%; display: block;">
+    <div class="compare-grid" id="compareGrid">
+        <div class="empty-msg" style="width:100%; text-align:center;">Brak wczytanych wycen do porównania. Użyj przycisku wyżej.</div>
+    </div>
+</main>
+
+<script src="header.js"></script>
+<script>
+initHeader('porownywarka.html');
+
+let compareColumns = [];
+
+// ============================================================
+// WCZYTYWANIE ZAPISANYCH Z ZESTAWIENIA
+// ============================================================
+
+function loadSavedCompareItems() {
+    const saved = JSON.parse(localStorage.getItem('opCompareItems') || '[]');
+    if (saved.length > 0) {
+        saved.forEach(item => {
+            const exists = compareColumns.some(c => c.id === item.id || 
+                (c.metadata?.client === item.metadata?.client && c.metadata?.date === item.metadata?.date));
+            if (!exists) {
+                compareColumns.push(item);
+            }
+        });
+        localStorage.removeItem('opCompareItems');
+        renderCompareGrid();
+    }
+}
+
+// ============================================================
+// HANDLE COMPARE FILES
+// ============================================================
+
+function handleCompareFiles(event) {
+    const files = Array.from(event.target.files);
+    if (files.length === 0) return;
+
+    const tempQuotes = [];
+    let processed = 0;
+
+    files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                let items = [];
+                let metadata = null;
+                
+                if (data.metadata && data.items) {
+                    metadata = data.metadata;
+                    items = data.items;
+                } else if (Array.isArray(data)) {
+                    items = data;
+                    metadata = {
+                        client: file.name.replace('.json', ''),
+                        date: new Date().toISOString().slice(0,10),
+                        note: 'Stary format'
+                    };
+                } else {
+                    throw new Error('Nieprawidłowy format');
+                }
+                
+                const exists = compareColumns.some(c => 
+                    c.metadata?.client === metadata.client && 
+                    c.metadata?.date === metadata.date
+                );
+                
+                tempQuotes.push({
+                    id: Date.now() + Math.random() * 10000 + tempQuotes.length,
+                    fileName: file.name,
+                    metadata: metadata,
+                    items: items,
+                    totalNetto: items.reduce((sum, i) => sum + (i.price || 0), 0),
+                    totalWeight: items.reduce((sum, i) => sum + (i.weight || 0), 0),
+                    fileDate: new Date(data.exportedAt || Date.now()),
+                    exists: exists
+                });
+                
+                processed++;
+                if (processed === files.length) {
+                    const newQuotes = tempQuotes.filter(q => !q.exists);
+                    const duplicateQuotes = tempQuotes.filter(q => q.exists);
+                    
+                    if (duplicateQuotes.length > 0) {
+                        alert(`Pominięto ${duplicateQuotes.length} wycen, które już istnieją w porównywarce.`);
+                    }
+                    
+                    if (newQuotes.length === 0) {
+                        alert('Wszystkie wybrane wyceny już istnieją w porównywarce.');
+                        return;
+                    }
+                    
+                    showCompareImportModal(newQuotes);
+                }
+            } catch(err) {
+                alert("Błąd odczytu pliku: " + file.name + "\n" + err.message);
+                processed++;
+                if (processed === files.length && tempQuotes.length === 0) {
+                    alert("Nie udało się wczytać żadnego pliku.");
+                }
+            }
+        };
+        reader.readAsText(file);
+    });
+    event.target.value = '';
+}
+
+// ============================================================
+// MODAL IMPORTU - FILTRUJE I ZAZNACZA TYLKO WIDOCZNE
+// ============================================================
+
+function showCompareImportModal(quotes) {
+    const oldModal = document.getElementById('compareImportModal');
+    if (oldModal) oldModal.remove();
+    
+    const today = new Date();
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    
+    const modal = document.createElement('div');
+    modal.id = 'compareImportModal';
+    modal.className = 'modal-overlay active';
+    modal.innerHTML = `
+        <div class="modal-box" style="min-height:500px; height:500px; max-height:85vh; max-width:700px;">
+            <div class="modal-header">
+                <h3>Wczytane wyceny do porównania (${quotes.length})</h3>
+                <button class="modal-close" onclick="closeCompareImportModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; padding:16px 24px;">
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; flex-shrink:0;">
+                    <input type="text" class="search-input" id="compareQuoteSearch" placeholder="Szukaj po kliencie, dacie lub nazwie pliku..." style="flex:2; min-width:150px; margin-bottom:0; height:40px;" oninput="filterCompareQuoteList()">
+                    <input type="date" id="compareDateFrom" value="${thirtyDaysAgo.toISOString().slice(0,10)}" style="flex:1; min-width:110px; height:40px; padding:6px 10px; border:1.5px solid var(--line); border-radius:0; font-family:inherit; font-size:13px;" onchange="filterCompareQuoteList()">
+                    <input type="date" id="compareDateTo" value="${today.toISOString().slice(0,10)}" style="flex:1; min-width:110px; height:40px; padding:6px 10px; border:1.5px solid var(--line); border-radius:0; font-family:inherit; font-size:13px;" onchange="filterCompareQuoteList()">
+                    <button class="calc-btn" style="background:var(--ink-soft); padding:0 14px; font-size:11px; white-space:nowrap; height:40px;" onclick="resetCompareFilters()">Wyczyść filtr</button>
+                </div>
+                <div id="compareQuoteList" style="flex:1; overflow-y:auto; min-height:180px; max-height:280px; padding-right:4px;">
+                    ${quotes.map(q => `
+                        <div class="quote-list-item" data-id="${q.id}" onclick="selectCompareQuote(${q.id})" style="border-color: var(--green); opacity: 1; cursor:pointer;" data-date="${q.fileDate.toISOString()}">
+                            <div>
+                                <div class="ql-name">${q.metadata.client || 'Brak nazwy'}</div>
+                                <div class="ql-meta">${q.metadata.date || 'Brak daty'} ${q.metadata.note ? '· ' + q.metadata.note : ''}</div>
+                                <div class="ql-meta" style="font-size:10px;color:#999;">${q.fileName} · ${q.items.length} pozycji · ${q.fileDate.toLocaleDateString()}</div>
+                            </div>
+                            <div class="ql-price">${q.totalNetto.toFixed(2).replace('.',',')} zł</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="margin-top:12px; font-size:12px; color:var(--ink-soft); flex-shrink:0;">
+                    <span id="compareSelectedCount">${quotes.length}</span> wycen zaznaczonych (wszystkie widoczne). Kliknij na wycenę, aby odznaczyć.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="calc-btn btn-danger" style="background:#c0392b; padding:12px 28px; font-size:14px;" onclick="closeCompareImportModal()">Anuluj</button>
+                <button class="calc-btn" style="padding:12px 28px; font-size:14px;" onclick="importSelectedCompareQuotes()">Dodaj zaznaczone do porównania</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    
+    window._compareQuotes = quotes;
+    // Zaznacz WSZYSTKIE na starcie
+    window._selectedCompareQuotes = quotes.map(q => q.id);
+    updateCompareSelectedCount();
+}
+
+window.closeCompareImportModal = function() {
+    const modal = document.getElementById('compareImportModal');
+    if (modal) modal.remove();
+    window._compareQuotes = null;
+    window._selectedCompareQuotes = null;
+};
+
+window.resetCompareFilters = function() {
+    document.getElementById('compareDateFrom').value = '';
+    document.getElementById('compareDateTo').value = '';
+    document.getElementById('compareQuoteSearch').value = '';
+    filterCompareQuoteList();
+};
+
+window.filterCompareQuoteList = function() {
+    const search = document.getElementById('compareQuoteSearch').value.toLowerCase();
+    const dateFrom = document.getElementById('compareDateFrom').value;
+    const dateTo = document.getElementById('compareDateTo').value;
+    const items = document.querySelectorAll('#compareQuoteList .quote-list-item');
+    const visibleIds = [];
+    
+    items.forEach(el => {
+        const text = el.textContent.toLowerCase();
+        const date = el.dataset.date;
+        const id = parseInt(el.dataset.id);
+        let show = true;
+        
+        if (search && !text.includes(search)) show = false;
+        
+        if (dateFrom && date) {
+            const d = new Date(date);
+            const from = new Date(dateFrom);
+            if (d < from) show = false;
+        }
+        if (dateTo && date) {
+            const d = new Date(date);
+            const to = new Date(dateTo);
+            to.setHours(23,59,59,999);
+            if (d > to) show = false;
+        }
+        
+        el.style.display = show ? 'flex' : 'none';
+        if (show) {
+            visibleIds.push(id);
+        }
+    });
+    
+    // WAŻNE: Zaznacz tylko widoczne elementy, odznacz ukryte
+    window._selectedCompareQuotes = visibleIds;
+    
+    // Zaktualizuj wizualne zaznaczenie
+    items.forEach(el => {
+        const id = parseInt(el.dataset.id);
+        if (el.style.display !== 'none') {
+            if (window._selectedCompareQuotes.includes(id)) {
+                el.style.borderColor = 'var(--green)';
+                el.style.opacity = '1';
+            } else {
+                el.style.borderColor = 'var(--line)';
+                el.style.opacity = '0.5';
+            }
+        }
+    });
+    
+    updateCompareSelectedCount();
+};
+
+window.selectCompareQuote = function(id) {
+    const el = document.querySelector(`#compareQuoteList .quote-list-item[data-id="${id}"]`);
+    if (!el) return;
+    
+    // Sprawdź czy element jest widoczny
+    if (el.style.display === 'none') return;
+    
+    const idx = window._selectedCompareQuotes.indexOf(id);
+    if (idx > -1) {
+        window._selectedCompareQuotes.splice(idx, 1);
+        el.style.borderColor = 'var(--line)';
+        el.style.opacity = '0.5';
+    } else {
+        window._selectedCompareQuotes.push(id);
+        el.style.borderColor = 'var(--green)';
+        el.style.opacity = '1';
+    }
+    updateCompareSelectedCount();
+};
+
+function updateCompareSelectedCount() {
+    const el = document.getElementById('compareSelectedCount');
+    if (el) {
+        const total = window._compareQuotes?.length || 0;
+        const selected = window._selectedCompareQuotes?.length || 0;
+        el.textContent = selected + ' / ' + total;
+    }
+}
+
+window.importSelectedCompareQuotes = function() {
+    if (!window._compareQuotes || window._selectedCompareQuotes.length === 0) {
+        alert('Wybierz co najmniej jedną wycenę do porównania.');
+        return;
+    }
+    
+    const selected = window._compareQuotes.filter(q => window._selectedCompareQuotes.includes(q.id));
+    
+    if (selected.length === 0) {
+        alert('Nie wybrano żadnej wyceny.');
+        return;
+    }
+    
+    selected.forEach(q => {
+        const exists = compareColumns.some(c => 
+            c.metadata?.client === q.metadata.client && 
+            c.metadata?.date === q.metadata.date
+        );
+        if (!exists) {
+            compareColumns.push({
+                id: q.id,
+                fileName: q.fileName,
+                metadata: q.metadata,
+                items: q.items
+            });
+        }
+    });
+    
+    closeCompareImportModal();
+    renderCompareGrid();
+};
+
+// ============================================================
+// DODAWANIE Z PORÓWNYWARKI DO ZESTAWIENIA - Z CHECKBOXAMI
+// ============================================================
+
+function addColumnToCart(id) {
+    const col = compareColumns.find(c => c.id === id);
+    if (!col || col.items.length === 0) return;
+    
+    const client = col.metadata?.client || 'Porównywarka';
+    showAddToCartModal(col, client);
+}
+
+function showAddToCartModal(col, client) {
+    const oldModal = document.getElementById('addToCartModal');
+    if (oldModal) oldModal.remove();
+    
+    const modal = document.createElement('div');
+    modal.id = 'addToCartModal';
+    modal.className = 'modal-overlay active';
+    
+    const itemsHtml = col.items.map((item, idx) => `
+        <div style="display:flex; align-items:center; gap:12px; padding:8px 12px; border-bottom:1px solid var(--line);">
+            <input type="checkbox" id="item_${idx}" checked style="width:18px; height:18px; accent-color:var(--green-darker); flex-shrink:0;">
+            <div style="flex:1;">
+                <div style="font-weight:600; font-size:13px;">${item.title || 'Brak nazwy'}</div>
+                <div style="font-size:11px; color:var(--ink-soft);">${item.desc || ''}</div>
+            </div>
+            <div style="text-align:right; font-weight:600; font-size:13px; white-space:nowrap;">
+                ${(item.price||0).toFixed(2).replace('.',',')} zł
+                <div style="font-size:10px; color:var(--ink-soft); font-weight:400;">${(item.weight||0).toFixed(2)} kg</div>
+            </div>
+        </div>
+    `).join('');
+    
+    modal.innerHTML = `
+        <div class="modal-box" style="min-height:400px; height:auto; max-height:85vh; max-width:600px;">
+            <div class="modal-header">
+                <h3>Dodaj do zestawienia: ${client}</h3>
+                <button class="modal-close" onclick="closeAddToCartModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="padding:12px 20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--line);">
+                    <span style="font-size:13px; font-weight:600;">Wybierz pozycje do dodania:</span>
+                    <div style="display:flex; gap:12px; font-size:12px;">
+                        <button onclick="toggleAllItems(true)" style="background:none; border:none; color:var(--green-darker); cursor:pointer; font-weight:600;">Zaznacz wszystkie</button>
+                        <button onclick="toggleAllItems(false)" style="background:none; border:none; color:#c0392b; cursor:pointer; font-weight:600;">Odznacz wszystkie</button>
+                    </div>
+                </div>
+                <div id="addToCartItems" style="max-height:300px; overflow-y:auto;">
+                    ${itemsHtml}
+                </div>
+                <div style="margin-top:12px; font-size:13px; color:var(--ink-soft);">
+                    Zaznaczono: <span id="selectedItemsCount">${col.items.length}</span> / ${col.items.length}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="calc-btn btn-danger" style="background:#c0392b; padding:12px 28px; font-size:14px;" onclick="closeAddToCartModal()">Anuluj</button>
+                <button class="calc-btn" style="padding:12px 28px; font-size:14px;" onclick="confirmAddToCart()">Dodaj zaznaczone</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    
+    window._addToCartCol = col;
+    
+    document.querySelectorAll('#addToCartItems input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', updateAddToCartCount);
+    });
+    updateAddToCartCount();
+}
+
+window.closeAddToCartModal = function() {
+    const modal = document.getElementById('addToCartModal');
+    if (modal) modal.remove();
+    window._addToCartCol = null;
+};
+
+window.toggleAllItems = function(checked) {
+    document.querySelectorAll('#addToCartItems input[type="checkbox"]').forEach(cb => {
+        cb.checked = checked;
+    });
+    updateAddToCartCount();
+};
+
+function updateAddToCartCount() {
+    const checked = document.querySelectorAll('#addToCartItems input[type="checkbox"]:checked').length;
+    const total = document.querySelectorAll('#addToCartItems input[type="checkbox"]').length;
+    const el = document.getElementById('selectedItemsCount');
+    if (el) el.textContent = checked;
+}
+
+window.confirmAddToCart = function() {
+    const col = window._addToCartCol;
+    if (!col) return;
+    
+    const checkedBoxes = document.querySelectorAll('#addToCartItems input[type="checkbox"]:checked');
+    if (checkedBoxes.length === 0) {
+        alert('Wybierz przynajmniej jedną pozycję do dodania.');
+        return;
+    }
+    
+    const selectedItems = [];
+    checkedBoxes.forEach(cb => {
+        const idx = parseInt(cb.id.replace('item_', ''));
+        if (col.items[idx]) {
+            selectedItems.push(col.items[idx]);
+        }
+    });
+    
+    if (selectedItems.length === 0) return;
+    
+    selectedItems.forEach(item => {
+        if (typeof addToCart === 'function') {
+            addToCart({
+                title: item.title || 'Pozycja z porównywarki',
+                desc: (item.desc || '') + ` (źródło: ${col.metadata?.client || 'Porównywarka'})`,
+                price: item.price || 0,
+                weight: item.weight || 0
+            });
+        }
+    });
+    
+    closeAddToCartModal();
+    alert(`Dodano ${selectedItems.length} pozycji do zestawienia.`);
+};
+
+// ============================================================
+// RENDER COMPARE GRID
+// ============================================================
+
+function clearAllComparisons() {
+    if (compareColumns.length === 0) return;
+    if (confirm('Usunąć wszystkie wczytane wyceny z porównywarki?')) {
+        compareColumns = [];
+        renderCompareGrid();
+    }
+}
+
+function removeColumn(id) {
+    if (!confirm('Usunąć tę wycenę z porównania?')) return;
+    compareColumns = compareColumns.filter(c => c.id !== id);
+    renderCompareGrid();
+}
+
+function renderCompareGrid() {
+    const grid = document.getElementById('compareGrid');
+    if (compareColumns.length === 0) {
+        grid.innerHTML = '<div class="empty-msg" style="width:100%; text-align:center;">Brak wczytanych wycen do porównania. Użyj przycisku wyżej.</div>';
+        return;
+    }
+
+    const colData = compareColumns.map(col => {
+        let totalNetto = 0;
+        let totalWeight = 0;
+        col.items.forEach(item => {
+            totalNetto += item.price || 0;
+            totalWeight += item.weight || 0;
+        });
+        let packages = Math.ceil(totalWeight / 30);
+        if (packages === 0 && totalWeight > 0) packages = 1;
+        const shippingNetto = packages * 25;
+        return { totalNetto, totalWeight, shippingNetto, grandTotal: totalNetto + shippingNetto };
+    });
+
+    let bestOverallIndex = 0;
+    let worstOverallIndex = 0;
+    let bestPrice = Infinity;
+    let worstPrice = -Infinity;
+    colData.forEach((d, i) => {
+        if (d.grandTotal < bestPrice) { bestPrice = d.grandTotal; bestOverallIndex = i; }
+        if (d.grandTotal > worstPrice) { worstPrice = d.grandTotal; worstOverallIndex = i; }
+    });
+
+    const maxItems = Math.max(...compareColumns.map(c => c.items.length));
+    const bestPricePerIndex = {};
+    const worstPricePerIndex = {};
+    for (let i = 0; i < maxItems; i++) {
+        let minPrice = Infinity;
+        let maxPrice = -Infinity;
+        compareColumns.forEach(col => {
+            const item = col.items[i];
+            if (item) {
+                const price = item.price || 0;
+                if (price < minPrice) minPrice = price;
+                if (price > maxPrice) maxPrice = price;
+            }
+        });
+        bestPricePerIndex[i] = minPrice;
+        worstPricePerIndex[i] = maxPrice;
+    }
+
+    const allTitles = new Set();
+    compareColumns.forEach(col => {
+        col.items.forEach(item => {
+            if (item.title) allTitles.add(item.title);
+        });
+    });
+    const titleList = Array.from(allTitles);
+
+    grid.innerHTML = compareColumns.map((col, idx) => {
+        let totalNetto = 0;
+        let totalWeight = 0;
+        const isBestOverall = idx === bestOverallIndex && compareColumns.length > 1;
+        const isWorstOverall = idx === worstOverallIndex && compareColumns.length > 1;
+        const clientName = col.metadata?.client || col.fileName?.replace('.json', '') || 'Brak nazwy';
+        const quoteDate = col.metadata?.date || 'Brak daty';
+        const quoteNote = col.metadata?.note || '';
+
+        const colTitles = new Set(col.items.map(i => i.title));
+        const missingTitles = titleList.filter(t => !colTitles.has(t));
+        const hasMissing = missingTitles.length > 0;
+
+        const itemsHtml = col.items.map((item, itemIdx) => {
+            totalNetto += item.price || 0;
+            totalWeight += item.weight || 0;
+            const isBestPrice = item.price === bestPricePerIndex[itemIdx] && item.price > 0;
+            const isWorstPrice = item.price === worstPricePerIndex[itemIdx] && item.price > 0 && !isBestPrice;
+            
+            let isDifferent = false;
+            if (item.title) {
+                const otherHas = compareColumns.some((otherCol, otherIdx) => {
+                    if (otherIdx === idx) return false;
+                    return otherCol.items.some(i => i.title === item.title);
+                });
+                if (!otherHas) isDifferent = true;
+            }
+            
+            return `
+                <div class="compare-item ${isDifferent ? 'different-item' : ''}">
+                    ${isDifferent ? '<span class="ci-diff-badge different">UNIKALNE</span>' : ''}
+                    <div class="ci-title">${item.title || 'Brak nazwy'}</div>
+                    <div class="ci-desc">${item.desc || ''}</div>
+                    <div class="ci-price">
+                        <span class="wgt">${(item.weight||0).toFixed(2)} kg</span>
+                        <span class="prc ${isBestPrice ? 'best-price' : ''} ${isWorstPrice ? 'worst-price' : ''}">${(item.price||0).toFixed(2).replace('.',',')} zł</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        let missingHtml = '';
+        if (hasMissing) {
+            missingHtml = missingTitles.map(title => `
+                <div class="compare-item missing-item">
+                    <span class="ci-diff-badge missing">BRAK</span>
+                    <div class="ci-title" style="color:#999;">${title}</div>
+                    <div class="ci-desc" style="color:#ccc;">Brak tej pozycji w wycenie</div>
+                    <div class="ci-price">
+                        <span class="wgt">–</span>
+                        <span class="prc" style="color:#ccc;">0,00 zł</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let packages = Math.ceil(totalWeight / 30);
+        if (packages === 0 && totalWeight > 0) packages = 1;
+        const shippingNetto = packages * 25;
+        const grandTotalNetto = totalNetto + shippingNetto;
+
+        let bestBadge = '';
+        let worstBadge = '';
+        if (isBestOverall && compareColumns.length > 1) {
+            bestBadge = '<span class="badge-best">🏆 NAJLEPSZA OFERTA</span>';
+        }
+        if (isWorstOverall && compareColumns.length > 1) {
+            worstBadge = '<span class="badge-worst">⚠️ NAJDROŻSZA</span>';
+        }
+
+        return `
+            <div class="compare-col ${isBestOverall ? 'best-overall' : ''} ${isWorstOverall ? 'worst-overall' : ''}">
+                <h3>
+                    <span>${clientName}</span>
+                    <button onclick="removeColumn(${col.id})" title="Usuń">&times;</button>
+                </h3>
+                <div class="col-meta">
+                    <span>${quoteDate} ${quoteNote ? '· ' + quoteNote : ''}</span>
+                    <span>${bestBadge} ${worstBadge}</span>
+                </div>
+                <div class="compare-items-list">
+                    ${itemsHtml}
+                    ${missingHtml}
+                </div>
+                <div class="compare-footer">
+                    <div class="cf-row"><span>Pozycje:</span> <strong>${col.items.length}</strong></div>
+                    <div class="cf-row"><span>Waga całkowita:</span> <strong>${totalWeight.toFixed(2)} kg</strong></div>
+                    <div class="cf-row"><span>Suma produktów:</span> <strong>${totalNetto.toFixed(2).replace('.',',')} zł</strong></div>
+                    <div class="cf-row" style="color: var(--ink-soft); font-size: 11px;"><span>Wysyłka (DPD std.):</span> <span>+${shippingNetto.toFixed(2).replace('.',',')} zł</span></div>
+                    <div class="cf-total"><span>Razem netto:</span> <span>${grandTotalNetto.toFixed(2).replace('.',',')} zł</span></div>
+                    <div class="cf-total-brutto">brutto: ${(grandTotalNetto * 1.23).toFixed(2).replace('.',',')} zł</div>
+                </div>
+                <div class="compare-col-actions">
+                    <button class="calc-btn" onclick="addColumnToCart(${col.id})">+ Dodaj do zestawienia</button>
+                    <button class="calc-btn btn-danger-outline" onclick="removeColumn(${col.id})" style="background:transparent;color:#c0392b;border:1.5px solid #c0392b;">Usuń</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// ============================================================
+// WCZYTAJ ZAPISANE PRZY STARCIE
+// ============================================================
+
+loadSavedCompareItems();
+
+setTimeout(() => {
+    if (compareColumns.length === 0) {
+        const grid = document.getElementById('compareGrid');
+        grid.innerHTML = '<div class="empty-msg" style="width:100%; text-align:center;">Brak wczytanych wycen do porównania. Użyj przycisku wyżej.</div>';
+    }
+}, 100);
+</script>
+</body>
+</html>

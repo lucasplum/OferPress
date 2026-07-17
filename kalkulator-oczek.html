@@ -20,16 +20,16 @@
 <div class="card">
 <h2>Parametry zamówienia</h2>
 <div class="field dimensions-row">
-<div><label>Długość (cm)</label><input type="number" id="lengthInput" min="4" value="200"><div class="error-msg" id="errLen">Wpisz wartość > 0</div></div>
-<div><label>&nbsp;</label><button type="button" class="swap-btn" id="swapBtn" title="Zamień"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m8 6H4m0 0l4 4m-4-4l4-4"/></svg></button></div>
-<div><label>Szerokość (cm)</label><input type="number" id="widthInput" min="4" value="100"><div class="error-msg" id="errWid">Wpisz wartość > 0</div></div>
+<div><label>Długość (cm)</label><input type="number" id="lengthInput" min="4" max="999999" value="200"><div class="error-msg" id="errLen">Wpisz wartość ≥ 4</div></div>
+<div class="swap-btn-wrap"><button type="button" class="swap-btn" id="swapBtn" aria-label="Zamień długość z szerokością" title="Zamień wymiary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m8 6H4m0 0l4 4m-4-4l4-4"/></svg></button></div>
+<div><label>Szerokość (cm)</label><input type="number" id="widthInput" min="4" max="999999" value="100"><div class="error-msg" id="errWid">Wpisz wartość ≥ 4</div></div>
 </div>
 <div class="field"><label>Gęstość oczkowania</label>
 <div class="segmented" id="densitySeg">
-<button type="button" data-val="50" class="active">co 50 cm</button>
-<button type="button" data-val="25">co 25 cm</button>
-<button type="button" data-val="custom">własna</button>
-<button type="button" data-val="brak">brak</button>
+<button type="button" data-val="50" class="active" aria-label="Oczkowanie co 50 cm">co 50 cm</button>
+<button type="button" data-val="25" aria-label="Oczkowanie co 25 cm">co 25 cm</button>
+<button type="button" data-val="custom" aria-label="Oczkowanie własne">własna</button>
+<button type="button" data-val="brak" aria-label="Brak oczkowania">brak</button>
 </div>
 <div id="customDensityWrap" style="display:none;margin-top:12px;"><input type="number" id="customDensity" min="4" placeholder="Wpisz odstęp np. 35" value=""></div>
 </div>
@@ -42,10 +42,10 @@
 <div class="field" id="sidesFieldWrap" style="display:none;">
 <label style="text-align:center;">Wybierz boki z oczkami</label>
 <div class="sides-picker"><div class="frame"></div>
-<button type="button" class="side-btn top active" data-side="top">GÓRA</button>
-<button type="button" class="side-btn bottom active" data-side="bottom">DÓŁ</button>
-<button type="button" class="side-btn left active" data-side="left">L</button>
-<button type="button" class="side-btn right active" data-side="right">P</button>
+<button type="button" class="side-btn top active" data-side="top" aria-label="Zaznacz bok górny">GÓRA</button>
+<button type="button" class="side-btn bottom active" data-side="bottom" aria-label="Zaznacz bok dolny">DÓŁ</button>
+<button type="button" class="side-btn left active" data-side="left" aria-label="Zaznacz lewy bok">L</button>
+<button type="button" class="side-btn right active" data-side="right" aria-label="Zaznacz prawy bok">P</button>
 </div>
 <div class="disabled-note">Kliknij bok baneru, aby włączyć lub wyłączyć na nim oczka.</div>
 </div>
@@ -127,7 +127,25 @@ const MARGIN=2; let currentGeometry=null;
 const saved=JSON.parse(localStorage.getItem('banerState')||'{}');
 if(saved.l) lengthInput.value=saved.l; if(saved.w) widthInput.value=saved.w; if(saved.mat) materialSelect.value=saved.mat;
 function saveState(){ localStorage.setItem('banerState', JSON.stringify({l:lengthInput.value,w:widthInput.value,mat:materialSelect.value})); }
-function validate(){ let ok=true; [lengthInput,widthInput].forEach(inp=>{ if(isNaN(parseFloat(inp.value))||parseFloat(inp.value)<=0){ inp.classList.add('input-error'); ok=false; } else { inp.classList.remove('input-error'); } }); return ok; }
+function validate(){ 
+  let ok = true; 
+  [lengthInput, widthInput].forEach(inp => { 
+    const val = parseFloat(inp.value);
+    const errId = inp.id === 'lengthInput' ? 'errLen' : 'errWid';
+    const errEl = document.getElementById(errId);
+    
+    // Teraz poprawnie uaktywnia klasę error dla wartości < 4.
+    if(isNaN(val) || val < 4) { 
+      inp.classList.add('input-error'); 
+      if(errEl) errEl.classList.add('show');
+      ok = false; 
+    } else { 
+      inp.classList.remove('input-error'); 
+      if(errEl) errEl.classList.remove('show');
+    } 
+  }); 
+  return ok; 
+}
 function getDensitySpacing(){ const btn=document.querySelector('#densitySeg button.active'); if(!btn) return 50; const v=btn.dataset.val; if(v==='brak') return 99999; if(v==='custom'){ const cv=parseFloat(customDensity.value); return (isNaN(cv)||cv<1)?99999:cv; } return parseFloat(v); }
 function getActiveSides(){ const btn=document.querySelector('#modeSeg button.active'); if(btn&&btn.dataset.val==='standard') return {top:true,bottom:true,left:true,right:true}; return {top:document.querySelector('#sidesFieldWrap button.side-btn.top').classList.contains('active'),bottom:document.querySelector('#sidesFieldWrap button.side-btn.bottom').classList.contains('active'),left:document.querySelector('#sidesFieldWrap button.side-btn.left').classList.contains('active'),right:document.querySelector('#sidesFieldWrap button.side-btn.right').classList.contains('active')}; }
 function getActiveSleeves(){ const btn=document.querySelector('#sleevesSeg button.active'); if(!btn||btn.dataset.val!=='tak') return {top:false,bottom:false,left:false,right:false}; return {top:document.querySelector('.sleeve-picker button.side-btn.top').classList.contains('active'),bottom:document.querySelector('.sleeve-picker button.side-btn.bottom').classList.contains('active'),left:document.querySelector('.sleeve-picker button.side-btn.left').classList.contains('active'),right:document.querySelector('.sleeve-picker button.side-btn.right').classList.contains('active')}; }
